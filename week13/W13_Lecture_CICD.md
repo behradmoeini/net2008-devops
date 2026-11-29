@@ -50,9 +50,9 @@ cd ~/ci-practice && source .venv/bin/activate  # Come back to the practice folde
 
 ### The problem
 
-Five developers change the same code every day. One of them breaks it and nobody notices for days. **CI/CD** solves this: a machine runs the same checks on **every change**.
+Five developers change the same code every day. One of them breaks it and nobody notices. **CI/CD** solves this: a machine runs the same checks on **every change**.
 
-![Without CI a bug added on Monday stays hidden until the site is down on Friday night. With CI a bug pushed at 10:00 gives a red cross at 10:02, and the fix is green at 10:12](images/without-with-ci.svg)
+![Without CI a bug stays hidden under more changes until a big release takes the site down. With CI the tests run on every push, a red cross shows the bug, and the fix turns it green](images/without-with-ci.svg)
 
 ### Three names that people mix up
 
