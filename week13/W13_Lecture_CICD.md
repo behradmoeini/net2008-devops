@@ -19,7 +19,7 @@ ssh -T git@github.com  # GitHub answers "Hi YOUR-USERNAME! You've successfully a
 ```
 
 ```bash
-docker ps  # Docker answers with a table (it can be empty). If it shows an error, start Docker Desktop. You need it only for Part B.
+docker ps  # Docker answers with a table (it can be empty). If it shows an error, start Docker Desktop. You need it only for Jenkins.
 ```
 
 On Ubuntu or WSL, install the virtual environment tool once. **Skip this on macOS:**
@@ -39,11 +39,11 @@ sudo apt update && sudo apt install -y python3-venv  # Ubuntu and WSL only.
 cd ~/ci-practice && source .venv/bin/activate  # Come back to the practice folder. (Only after Step 1.)
 ```
 
-| Part | Steps | What you build |
+| Topic | Steps | What you build |
 |---|---|---|
 | The big picture | | The words and the idea |
-| A. GitHub Actions | 1 to 7 | A pipeline that checks every push |
-| B. Jenkins | 8 to 11 | The same pipeline on your own server |
+| GitHub Actions | 1 to 7 | A pipeline that checks every push |
+| Jenkins | 8 to 11 | The same pipeline on your own server |
 
 ---
 ## The big picture
@@ -96,7 +96,7 @@ A **pipeline** is the ordered list of stages that a change goes through.
 Both keep the pipeline **as code in the repository**: it is reviewed and versioned like the program.
 
 ---
-## Part A. GitHub Actions
+## GitHub Actions
 
 ### Step 1. A small project with tests
 
@@ -500,7 +500,7 @@ A pipeline often needs a password or a token. **Never write it in the workflow.*
 The runner is deleted after the job, and the image of Step 7 disappears with it. To keep a result, a real pipeline pushes the image to a registry such as Docker Hub, or saves a file with the action `actions/upload-artifact`.
 
 ---
-## Part B. Jenkins
+## Jenkins
 
 Jenkins does the same work on a server that **you** run.
 
