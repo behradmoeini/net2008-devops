@@ -144,7 +144,7 @@ EOF
 **1d.** The tools, in a virtual environment (a private folder of Python packages):
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate  # Create and activate it. Your prompt now starts with (.venv).
+python3 -m venv .venv && source .venv/bin/activate  # Create and activate it. Your prompt now shows (.venv).
 ```
 
 ```bash
@@ -155,11 +155,19 @@ pip install -q pytest ruff  # pytest runs the tests. ruff is the linter.
 printf '.venv/\n__pycache__/\n.pytest_cache/\n.ruff_cache/\n' > .gitignore  # Git must ignore the environment and the caches.
 ```
 
-**1e.** Run both checks:
+**1e.** Lint the code:
 
 ```bash
-ruff check .  # Lint the code.
+ruff check .  # Look for mistakes without running the code.
 ```
+
+**You should see**
+
+```text
+All checks passed!
+```
+
+**1f.** Run the tests:
 
 ```bash
 pytest -q  # Run the tests.
@@ -168,12 +176,11 @@ pytest -q  # Run the tests.
 **You should see**
 
 ```text
-All checks passed!
-..                                                                       [100%]
-2 passed in 0.01s
+..                                    [100%]
+2 passed in 0.00s
 ```
 
-Two dots: two tests passed.
+Two dots mean that two tests passed. The time, and the space before `[100%]`, can be different on your screen.
 
 **If you do not:** `command not found` means the environment is not active. Run `source .venv/bin/activate`. `No module named 'calc'` means you are not in `~/ci-practice`.
 
@@ -357,13 +364,15 @@ pytest -q  # Your laptop already shows the problem.
 **You should see**
 
 ```text
-F.                                                                       [100%]
+F.                                    [100%]
+...
 >       assert average([1, 2, 3]) == 2
 E       assert 6 == 2
+...
 1 failed, 1 passed in 0.01s
 ```
 
-(Some lines are left out.) Read it like this: the test wanted `2`, your code gave `6`.
+`...` means that some lines are left out. The time can be different. Read it like this: the test wanted `2`, your code gave `6`.
 
 **5b.** Imagine you did not run the tests. Push the bug:
 

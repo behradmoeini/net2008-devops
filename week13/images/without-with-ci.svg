@@ -6,12 +6,12 @@
 <rect x="25" y="70" width="850" height="36" fill="#b5483c" stroke="#b5483c" stroke-width="2"/>
 <text x="450.0" y="94" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Without CI: the mistake is found by the customer</text>
 <rect x="45" y="122" width="146" height="62" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
-<text x="118.0" y="150.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">A bug is added</text>
-<text x="118.0" y="168.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">nobody notices</text>
+<text x="118.0" y="150.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">A bug is pushed</text>
+<text x="118.0" y="168.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">by mistake</text>
 <path d="M191 153 H209" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="211" y="122" width="146" height="62" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
 <text x="284.0" y="150.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">More changes</text>
-<text x="284.0" y="168.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">on top of the bug</text>
+<text x="284.0" y="168.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">nobody notices</text>
 <path d="M357 153 H375" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="377" y="122" width="146" height="62" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
 <text x="450.0" y="150.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">More changes</text>
@@ -28,7 +28,8 @@
 <rect x="25" y="222" width="850" height="36" fill="#4f8a26" stroke="#4f8a26" stroke-width="2"/>
 <text x="450.0" y="246" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">With CI: the mistake is found by a machine, right away</text>
 <rect x="45" y="274" width="146" height="62" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
-<text x="118.0" y="310.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">A bug is pushed</text>
+<text x="118.0" y="302.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">A bug is pushed</text>
+<text x="118.0" y="320.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">by mistake</text>
 <path d="M191 305 H209" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="211" y="274" width="146" height="62" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
 <text x="284.0" y="302.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">CI runs the tests</text>
