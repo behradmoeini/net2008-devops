@@ -1,57 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 705" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
 <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
-<rect x="1" y="1" width="898" height="498" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
-<text x="450.0" y="42" font-size="23" fill="#33475b">Read a workflow file: five parts</text>
-<rect x="30" y="70" width="400" height="385" fill="#1f2d3d" stroke="#1f2d3d" stroke-width="2"/>
-<rect x="38" y="81.0" width="384" height="24.5" fill="#f2c14e" fill-opacity="0.16"/><rect x="38" y="81.0" width="5" height="24.5" fill="#f2c14e"/>
-<rect x="38" y="130.0" width="384" height="98.0" fill="#4ab8e8" fill-opacity="0.16"/><rect x="38" y="130.0" width="5" height="98.0" fill="#4ab8e8"/>
-<rect x="38" y="277.0" width="384" height="24.5" fill="#78b83e" fill-opacity="0.16"/><rect x="38" y="277.0" width="5" height="24.5" fill="#78b83e"/>
-<rect x="38" y="301.5" width="384" height="24.5" fill="#e8833a" fill-opacity="0.16"/><rect x="38" y="301.5" width="5" height="24.5" fill="#e8833a"/>
-<rect x="38" y="326.0" width="384" height="122.5" fill="#c08be0" fill-opacity="0.16"/><rect x="38" y="326.0" width="5" height="122.5" fill="#c08be0"/>
-<text x="54" y="98.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">name: CI</text>
-<text x="54" y="122.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
-<text x="54" y="147.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">on:</text>
-<text x="54" y="171.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  push:</text>
-<text x="54" y="196.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    branches: [main]</text>
-<text x="54" y="220.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  pull_request:</text>
-<text x="54" y="245.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
-<text x="54" y="269.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">jobs:</text>
-<text x="54" y="294.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  test:</text>
-<text x="54" y="318.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    runs-on: ubuntu-latest</text>
-<text x="54" y="343.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    steps:</text>
-<text x="54" y="367.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - name: Get the code</text>
-<text x="54" y="392.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        uses: actions/checkout@v5</text>
-<text x="54" y="416.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - name: Test</text>
-<text x="54" y="441.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        run: pytest -q</text>
-<path d="M422 93.25 H450 L470 98 H490" stroke="#f2c14e" stroke-width="2.5" fill="none"/>
-<rect x="490" y="72" width="385" height="52" fill="#fff" stroke="#f2c14e" stroke-width="2"/>
-<rect x="490" y="72" width="36" height="52" fill="#f2c14e" stroke="#f2c14e" stroke-width="2"/>
-<text x="508" y="104" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">1</text>
-<text x="538" y="94" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">name</text>
-<text x="538" y="113" font-size="13" font-weight="400" fill="#4a6178" text-anchor="start">The title you see in the Actions tab</text>
-<path d="M422 179.0 H450 L470 174 H490" stroke="#4ab8e8" stroke-width="2.5" fill="none"/>
-<rect x="490" y="148" width="385" height="52" fill="#fff" stroke="#4ab8e8" stroke-width="2"/>
-<rect x="490" y="148" width="36" height="52" fill="#4ab8e8" stroke="#4ab8e8" stroke-width="2"/>
-<text x="508" y="180" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">2</text>
-<text x="538" y="170" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">on: when to run</text>
-<text x="538" y="189" font-size="13" font-weight="400" fill="#4a6178" text-anchor="start">Every push to main, and every pull request</text>
-<path d="M422 289.25 H450 L470 274 H490" stroke="#78b83e" stroke-width="2.5" fill="none"/>
-<rect x="490" y="248" width="385" height="52" fill="#fff" stroke="#78b83e" stroke-width="2"/>
-<rect x="490" y="248" width="36" height="52" fill="#78b83e" stroke="#78b83e" stroke-width="2"/>
-<text x="508" y="280" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">3</text>
-<text x="538" y="270" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">job: what runs together</text>
-<text x="538" y="289" font-size="13" font-weight="400" fill="#4a6178" text-anchor="start">A job called test. One job = one new computer.</text>
-<path d="M422 313.75 H450 L470 338 H490" stroke="#e8833a" stroke-width="2.5" fill="none"/>
-<rect x="490" y="312" width="385" height="52" fill="#fff" stroke="#e8833a" stroke-width="2"/>
-<rect x="490" y="312" width="36" height="52" fill="#e8833a" stroke="#e8833a" stroke-width="2"/>
-<text x="508" y="344" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">4</text>
-<text x="538" y="334" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">runs-on: where it runs</text>
-<text x="538" y="353" font-size="13" font-weight="400" fill="#4a6178" text-anchor="start">A new Ubuntu virtual machine from GitHub</text>
-<path d="M422 387.25 H450 L470 410 H490" stroke="#c08be0" stroke-width="2.5" fill="none"/>
-<rect x="490" y="384" width="385" height="52" fill="#fff" stroke="#c08be0" stroke-width="2"/>
-<rect x="490" y="384" width="36" height="52" fill="#c08be0" stroke="#c08be0" stroke-width="2"/>
-<text x="508" y="416" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">5</text>
-<text x="538" y="406" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">steps: what to do, in order</text>
-<text x="538" y="425" font-size="13" font-weight="400" fill="#4a6178" text-anchor="start">uses = a ready-made action.  run = a shell command.</text>
-<text x="450" y="482" font-size="13" font-weight="400" fill="#4a6178" text-anchor="middle">Indentation shows what is inside what. Use spaces, never tabs.</text>
+<rect x="1" y="1" width="898" height="703" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">The CI workflow: five steps in one job</text>
+<rect x="25" y="65" width="450" height="602" fill="#fff" stroke="#2d526e" stroke-width="2"/>
+<rect x="25" y="65" width="450" height="30" fill="#2d526e" stroke="#2d526e" stroke-width="2"/>
+<text x="250.0" y="86" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">.github/workflows/ci.yml</text>
+<text x="51" y="120" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">1</text>
+<text x="65" y="120" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">name:</tspan><tspan fill="#33475b"> CI</tspan></text>
+<text x="51" y="144" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">2</text>
+<text x="65" y="144" font-size="13" font-weight="400" fill="#33475b" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="51" y="168" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">3</text>
+<text x="65" y="168" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">on:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="192" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">4</text>
+<text x="65" y="192" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">  push:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="216" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">5</text>
+<text x="65" y="216" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">    branches:</tspan><tspan fill="#33475b"> [main]</tspan></text>
+<text x="51" y="240" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">6</text>
+<text x="65" y="240" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">  pull_request:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="264" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">7</text>
+<text x="65" y="264" font-size="13" font-weight="400" fill="#33475b" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="51" y="288" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">8</text>
+<text x="65" y="288" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">jobs:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="312" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">9</text>
+<text x="65" y="312" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">  test:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="336" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">10</text>
+<text x="65" y="336" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">    runs-on:</tspan><tspan fill="#33475b"> ubuntu-latest</tspan></text>
+<text x="51" y="360" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">11</text>
+<text x="65" y="360" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">    steps:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="384" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">12</text>
+<text x="65" y="384" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Get the code</tspan></text>
+<text x="51" y="408" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">13</text>
+<text x="65" y="408" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        uses:</tspan><tspan fill="#33475b"> actions/checkout@v5</tspan></text>
+<text x="51" y="432" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">14</text>
+<text x="65" y="432" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Install Python</tspan></text>
+<text x="51" y="456" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">15</text>
+<text x="65" y="456" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        uses:</tspan><tspan fill="#33475b"> actions/setup-python@v6</tspan></text>
+<text x="51" y="480" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">16</text>
+<text x="65" y="480" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        with:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="504" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">17</text>
+<text x="65" y="504" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">          python-version:</tspan><tspan fill="#33475b"> &quot;3.12&quot;</tspan></text>
+<text x="51" y="528" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">18</text>
+<text x="65" y="528" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Install the tools</tspan></text>
+<text x="51" y="552" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">19</text>
+<text x="65" y="552" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> pip install pytest ruff</tspan></text>
+<text x="51" y="576" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">20</text>
+<text x="65" y="576" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Lint</tspan></text>
+<text x="51" y="600" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">21</text>
+<text x="65" y="600" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> ruff check .</tspan></text>
+<text x="51" y="624" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">22</text>
+<text x="65" y="624" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Test</tspan></text>
+<text x="51" y="648" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">23</text>
+<text x="65" y="648" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> pytest -q</tspan></text>
+<rect x="59" y="151" width="404" height="95" fill="none" stroke="#e8833a" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="59" y="271" width="404" height="383" fill="none" stroke="#4ab8e8" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="101" y="367" width="314" height="47" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="101" y="415" width="314" height="95" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="101" y="511" width="314" height="47" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="101" y="559" width="314" height="47" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="101" y="607" width="314" height="47" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="560" y="120" width="315" height="66" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
+<text x="717.5" y="142" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">Trigger</text>
+<text x="717.5" y="161" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">when: a push to main, a pull request</text>
+<path d="M558 153.0 C513.0 153.0 513.0 199.0 468 199.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="214" width="315" height="66" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="717.5" y="236" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">Job test</text>
+<text x="717.5" y="255" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">where: one new Ubuntu computer</text>
+<path d="M558 247.0 C513.0 247.0 513.0 307 468 307" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="326" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="717.5" y="348" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">1. Get the code</text>
+<text x="717.5" y="367" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">copy the repository to the runner</text>
+<path d="M558 351.0 C490.0 351.0 490.0 391.0 422 391.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="393" width="315" height="66" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="717.5" y="415" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">2. Install Python</text>
+<text x="717.5" y="434" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">the runner gets version 3.12</text>
+<path d="M558 426.0 C490.0 426.0 490.0 463.0 422 463.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="476" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="717.5" y="498" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">3. Install the tools</text>
+<text x="717.5" y="517" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">pytest and ruff, as on your laptop</text>
+<path d="M558 501.0 C490.0 501.0 490.0 535.0 422 535.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="536" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="717.5" y="558" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">4. Lint</text>
+<text x="717.5" y="577" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">red here: step 5 does not run</text>
+<path d="M558 561.0 C490.0 561.0 490.0 583.0 422 583.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="596" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="717.5" y="618" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">5. Test</text>
+<text x="717.5" y="637" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">red here: the whole run is red</text>
+<path d="M558 621.0 C490.0 621.0 490.0 631.0 422 631.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="450" y="692" font-size="13.5" font-weight="400" fill="#4a6178" text-anchor="middle">Read it from top to bottom: when, where, then five things to do.</text>
 </svg>

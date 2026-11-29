@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="398" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">Where each name appears on GitHub</text>
+<rect x="25" y="65" width="380" height="284" fill="#fff" stroke="#2d526e" stroke-width="2"/>
+<rect x="25" y="65" width="380" height="30" fill="#2d526e" stroke="#2d526e" stroke-width="2"/>
+<text x="215.0" y="86" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">ci.yml</text>
+<text x="51" y="120" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">1</text>
+<text x="65" y="120" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">name:</tspan><tspan fill="#33475b"> CI</tspan></text>
+<text x="51" y="146" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">2</text>
+<text x="65" y="146" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">jobs:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="172" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">3</text>
+<text x="65" y="172" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">  test:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="198" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">4</text>
+<text x="65" y="198" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">    runs-on:</tspan><tspan fill="#33475b"> ubuntu-latest</tspan></text>
+<text x="51" y="224" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">5</text>
+<text x="65" y="224" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">    steps:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="250" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">6</text>
+<text x="65" y="250" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Say hello</tspan></text>
+<text x="51" y="276" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">7</text>
+<text x="65" y="276" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> echo &quot;Hello...&quot;</tspan></text>
+<text x="51" y="302" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">8</text>
+<text x="65" y="302" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Show the files</tspan></text>
+<text x="51" y="328" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">9</text>
+<text x="65" y="328" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> ls -A</tspan></text>
+<rect x="495" y="65" width="380" height="262" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="495" y="65" width="380" height="28" fill="#e6ebf0" stroke="#9aa5b1" stroke-width="1.5"/>
+<circle cx="511" cy="79" r="4.5" fill="#e57373"/><circle cx="526" cy="79" r="4.5" fill="#f2c14e"/><circle cx="541" cy="79" r="4.5" fill="#81c784"/><text x="565" y="84" font-size="12" font-weight="400" fill="#4a6178" text-anchor="start">github.com: Actions</text>
+<rect x="515" y="105" width="340" height="44" fill="#f7f9fb" stroke="#c3ccd5" stroke-width="1"/>
+<circle cx="537" cy="127" r="11" fill="#2f9e44"/><path d="M532 127 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="558" y="132" font-size="15" font-weight="700" fill="#8a6500" text-anchor="start">CI</text>
+<text x="592" y="132" font-size="12" font-weight="400" fill="#4a6178" text-anchor="start">#1: commit a1b2c3d pushed</text>
+<rect x="515" y="160" width="150" height="40" fill="#f7f9fb" stroke="#c3ccd5" stroke-width="1"/>
+<circle cx="537" cy="180" r="11" fill="#2f9e44"/><path d="M532 180 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="558" y="185" font-size="15" font-weight="700" fill="#1d5f8a" text-anchor="start">test</text>
+<circle cx="545" cy="226" r="8" fill="#2f9e44"/><path d="M540 226 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="563" y="231" font-size="13" font-weight="400" fill="#9aa5b1" text-anchor="start">Set up job</text>
+<text x="860" y="231" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end">added by GitHub</text>
+<circle cx="545" cy="251" r="8" fill="#2f9e44"/><path d="M540 251 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="563" y="256" font-size="13" font-weight="700" fill="#3d6b16" text-anchor="start">Say hello</text>
+<circle cx="545" cy="276" r="8" fill="#2f9e44"/><path d="M540 276 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="563" y="281" font-size="13" font-weight="700" fill="#3d6b16" text-anchor="start">Show the files</text>
+<circle cx="545" cy="301" r="8" fill="#2f9e44"/><path d="M540 301 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="563" y="306" font-size="13" font-weight="400" fill="#9aa5b1" text-anchor="start">Complete job</text>
+<text x="860" y="306" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end">added by GitHub</text>
+<path d="M170 115 H410 C455 115 450 127 508 127" stroke="#c9950c" stroke-width="2.5" fill="none"/><circle cx="170" cy="115" r="4" fill="#c9950c"/><path d="M160 167 H410 C455 167 450 180 508 180" stroke="#4ab8e8" stroke-width="2.5" fill="none"/><circle cx="160" cy="167" r="4" fill="#4ab8e8"/><path d="M290 245 H410 C455 245 450 251 508 251" stroke="#78b83e" stroke-width="2.5" fill="none"/><circle cx="290" cy="245" r="4" fill="#78b83e"/><path d="M335 297 H410 C455 297 450 276 508 276" stroke="#78b83e" stroke-width="2.5" fill="none"/><circle cx="335" cy="297" r="4" fill="#78b83e"/><text x="450" y="378" font-size="13.5" font-weight="400" fill="#4a6178" text-anchor="middle">Good names make a red run easy to understand. You choose them in the file.</text>
+</svg>

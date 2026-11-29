@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="438" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">Two kinds of step: uses and run</text>
+<rect x="25" y="65" width="420" height="110" fill="#fff" stroke="#2d526e" stroke-width="2"/>
+<rect x="25" y="65" width="420" height="30" fill="#2d526e" stroke="#2d526e" stroke-width="2"/>
+<text x="235.0" y="86" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">run: a shell command</text>
+<text x="51" y="120" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">1</text>
+<text x="65" y="120" font-size="14.5" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">- name:</tspan><tspan fill="#33475b"> Lint</tspan></text>
+<text x="51" y="150" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">2</text>
+<text x="65" y="150" font-size="14.5" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">  run:</tspan><tspan fill="#33475b"> ruff check .</tspan></text>
+<rect x="25" y="215" width="420" height="170" fill="#fff" stroke="#2d526e" stroke-width="2"/>
+<rect x="25" y="215" width="420" height="30" fill="#2d526e" stroke="#2d526e" stroke-width="2"/>
+<text x="235.0" y="236" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">uses: a ready-made action</text>
+<text x="51" y="270" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">1</text>
+<text x="65" y="270" font-size="14.5" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">- name:</tspan><tspan fill="#33475b"> Install Python</tspan></text>
+<text x="51" y="300" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">2</text>
+<text x="65" y="300" font-size="14.5" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">  uses:</tspan><tspan fill="#33475b"> actions/setup-python@v6</tspan></text>
+<text x="51" y="330" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">3</text>
+<text x="65" y="330" font-size="14.5" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">  with:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="51" y="360" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">4</text>
+<text x="65" y="360" font-size="14.5" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">    python-version:</tspan><tspan fill="#33475b"> &quot;3.12&quot;</tspan></text>
+<rect x="520" y="72" width="355" height="44" fill="#fff7dd" stroke="#c9950c" stroke-width="2"/>
+<text x="697.5" y="94" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">name: what people see</text>
+<rect x="520" y="126" width="355" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="697.5" y="148" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">run: typed in the shell of the runner</text>
+<text x="697.5" y="167" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">exactly as you type it on your laptop</text>
+<path d="M518 94 C361.5 94 361.5 118 205 118" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M518 151 C409.0 151 409.0 148 300 148" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="520" y="206" width="355" height="122" fill="#fff" stroke="#4ab8e8" stroke-width="2"/>
+<text x="697" y="228" font-size="16" font-weight="700" fill="#1d5f8a" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">actions / setup-python @ v6</text>
+<text x="566" y="270" font-size="13.5" font-weight="700" fill="#33475b" text-anchor="middle">owner</text>
+<text x="566" y="290" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">who made it</text>
+<text x="680" y="270" font-size="13.5" font-weight="700" fill="#33475b" text-anchor="middle">action</text>
+<text x="680" y="290" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">what it does</text>
+<text x="805" y="270" font-size="13.5" font-weight="700" fill="#33475b" text-anchor="middle">version</text>
+<text x="805" y="290" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">always write one</text>
+<path d="M580 236 L568 256 M690 236 L682 256 M800 236 L804 256" stroke="#33475b" stroke-width="1.5"/><text x="697" y="316" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">the code is at github.com/actions/setup-python</text>
+<path d="M518 262 C446.5 262 446.5 296 375 296" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="520" y="340" width="355" height="50" fill="#efe6f9" stroke="#8e6bbf" stroke-width="2"/>
+<text x="697.5" y="362" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">with: the settings of the action</text>
+<text x="697.5" y="381" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">here: which Python version to install</text>
+<path d="M518 365 C439.0 365 439.0 352 360 352" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="450" y="425" font-size="13.5" font-weight="400" fill="#4a6178" text-anchor="middle">A step has uses or run, never both. with belongs only to uses.</text>
+</svg>

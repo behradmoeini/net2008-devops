@@ -201,9 +201,32 @@ In the next steps you build this one piece at a time.
 
 ### Step 3. Your first workflow: say hello
 
-**Goal:** see GitHub run something for you. No tests yet.
+**Goal:** write a workflow file, understand every line of it, and see GitHub run it. No tests yet.
 
-A **workflow** is a YAML file in the folder `.github/workflows/`.
+A **workflow** is a text file that tells GitHub what to do and when. It is written in **YAML** and it lives in the folder `.github/workflows/` of your repository.
+
+#### The language: YAML
+
+You know YAML from Week 5 and from Ansible. These four rules are all you need today:
+
+![Four YAML rules: a key, a colon, a space and a value; indentation means inside; a dash starts a list item; a short list can be written on one line in square brackets](images/yaml-rules.svg)
+
+#### The shape: workflow, job, step
+
+Every workflow answers three questions: **when** does it start, **where** does it run, and **what** does it do?
+
+![A workflow holds a trigger (on) and one or more jobs. Each job runs on its own new computer and holds steps. Steps run one after another, jobs run side by side unless you say needs](images/workflow-nesting.svg)
+
+| Word | Question | In the file | Meaning |
+|---|---|---|---|
+| **Trigger** | When? | `on:` | The event that starts the workflow |
+| **Job** | | a name under `jobs:` | A group of steps that run on one computer |
+| **Runner** | Where? | `runs-on:` | The type of computer for the job |
+| **Step** | What? | a `-` under `steps:` | One thing to do |
+
+In Ansible you had playbook > play > task. Here you have workflow > job > step.
+
+#### Write it
 
 **3a.** Create the smallest useful workflow:
 
@@ -231,6 +254,28 @@ jobs:
 EOF
 ```
 
+#### Read it, line by line
+
+![The first workflow with its parts in boxes: name on line 1, the trigger on lines 3 to 6, the job test on lines 8 to 15, the runner on line 10, and two steps on lines 12 to 15](images/workflow-first.svg)
+
+| Line | Text | Meaning |
+|---|---|---|
+| 1 | `name: CI` | The title of the workflow. You choose it. |
+| 3 | `on:` | The triggers start here. Everything that is indented under it says **when** to run. |
+| 4, 5 | `push:` `branches: [main]` | Run on every push to the branch `main`. A push to another branch does **not** start it. |
+| 6 | `pull_request:` | Run also for every pull request. There is nothing after the colon: no more settings are needed. |
+| 8 | `jobs:` | The list of jobs starts here |
+| 9 | `test:` | The name of the first job. You choose it. |
+| 10 | `runs-on: ubuntu-latest` | Run this job on a new Ubuntu virtual machine from GitHub |
+| 11 | `steps:` | The steps of this job start here |
+| 12 | `- name: Say hello` | The dash starts a step. `name` is the text that you see on GitHub. |
+| 13 | `run: echo "..."` | The command of this step. The runner types it in its shell. |
+| 14, 15 | `- name: Show the files` | The second step. It starts when the first one has finished without an error. |
+
+Lines 2 and 7 are empty. They only make the file easier to read. The **words** `name`, `on`, `push`, `jobs`, `runs-on`, `steps` and `run` are fixed. The **names** `CI`, `test`, `Say hello` and `Show the files` are yours.
+
+#### Run it
+
 **3b.** Create an **empty public** repository named `ci-practice` at <https://github.com/new>. Do not add a README. Then:
 
 ```bash
@@ -249,6 +294,10 @@ git push -u origin main  # Upload. This push is the trigger.
 
 ![Four clicks: click the Actions tab, click the title of your run, click the job test, click a step to read its output](images/actions-page.svg)
 
+The names on the page come from your file:
+
+![name: CI becomes the title of the run, the job name test becomes the name of the box, and the name of each step becomes a line. Set up job and Complete job are added by GitHub](images/file-to-page.svg)
+
 **You should see** a green check. The step **Say hello** prints `Hello from the runner`. The step **Show the files** prints **nothing**. Step 4 explains why.
 
 **If you do not:** no run in the Actions tab means that the file is not in `.github/workflows/`, or you did not push. `Invalid workflow file` means a YAML mistake: check the spaces at the start of the line that GitHub names.
@@ -261,7 +310,20 @@ git push -u origin main  # Upload. This push is the trigger.
 
 ![Without checkout, ls -A on the runner prints nothing. With actions/checkout, it prints your files, because checkout copies your repository to the runner](images/empty-runner.svg)
 
-Add one step. `uses` runs a ready-made **action** that somebody else wrote:
+You could write the Git commands for this yourself. Nobody does: there is a ready-made **action** for it. So there are two kinds of step:
+
+![Two kinds of step: run types a command in the shell of the runner; uses runs a ready-made action, written as owner, slash, action, at, version. with gives settings to the action](images/step-uses-run.svg)
+
+| | `run` | `uses` |
+|---|---|---|
+| What is it? | A shell command | An action that somebody else wrote |
+| Example | `run: pytest -q` | `uses: actions/checkout@v5` |
+| Settings | Options of the command | `with:` |
+| Use it when | You know the command | The job is long or difficult, and an action exists |
+
+`actions/checkout@v5` means: the action `checkout`, made by `actions` (GitHub itself), version 5. Without a version GitHub refuses the file.
+
+Put it in as the first step:
 
 ```bash
 cat > .github/workflows/ci.yml <<'EOF'
@@ -286,6 +348,12 @@ EOF
 ```bash
 git commit -am "Check out the code" && git push  # Push to main. The workflow runs again.
 ```
+
+| What changed | Meaning |
+|---|---|
+| `- name: Get the code` | The new first step. The step **Say hello** is gone. |
+| `uses: actions/checkout@v5` | Copy the repository to the runner, at the commit that you pushed |
+| `- name: Show the files` | The same command as before. Only now there is something to show. |
 
 **You should see** in the step **Show the files**: `.git`, `.github`, `.gitignore`, `calc.py` and `test_calc.py`.
 
@@ -319,6 +387,26 @@ jobs:
 EOF
 ```
 
+![The CI workflow in boxes: the trigger on lines 3 to 6, the job test on lines 8 to 23, and its five steps: get the code, install Python, install the tools, lint, test](images/workflow-anatomy.svg)
+
+| Line | Text | Meaning |
+|---|---|---|
+| 12, 13 | `uses: actions/checkout@v5` | Copy the code to the runner |
+| 14, 15 | `uses: actions/setup-python@v6` | Install Python with an action |
+| 16 | `with:` | The settings of that action start here |
+| 17 | `python-version: "3.12"` | The setting: which version. The quotes make it text and not a number (without them, `3.10` becomes `3.1`). |
+| 18, 19 | `run: pip install pytest ruff` | The runner is new, so install the tools every time. It is the same command as on your laptop. |
+| 20, 21 | `run: ruff check .` | Lint. If it finds a problem, this step is red and step 5 does not run. |
+| 22, 23 | `run: pytest -q` | Test. If one test fails, this step is red. |
+
+**How does GitHub know that a step failed?** Every command ends with an **exit code**: `0` means fine, any other number means a problem. `pytest` and `ruff` give `1` when they find something. A step that does not give `0` is red, and the steps after it do not run. You can see the number on your laptop:
+
+```bash
+pytest -q; echo "exit code: $?"  # $? is the exit code of the last command. It prints 0, because the tests pass.
+```
+
+Now send it to GitHub:
+
 ```bash
 git commit -am "Lint and test on every push" && git push  # Push to main.
 ```
@@ -326,20 +414,6 @@ git commit -am "Lint and test on every push" && git push  # Push to main.
 **You should see** a green run with your five named steps. The step **Test** ends with `2 passed`.
 
 **If you do not:** open the red step and read its last lines. `ruff: command not found` means the step **Install the tools** is missing.
-
-**4c. Read the file.** Every workflow has the same five parts:
-
-![A workflow file has five parts: name is the title, on says when it runs, the job is what runs together, runs-on says where it runs, and steps say what to do in order](images/workflow-anatomy.svg)
-
-| Part | Meaning |
-|---|---|
-| `on` | The **triggers**: every push to `main`, and every pull request |
-| `jobs` | The jobs. Each job runs on its own new computer. |
-| `runs-on` | The type of runner: a new Ubuntu virtual machine |
-| `steps` | What to do, in order. A failed step stops the job. |
-| `uses` | Run a ready-made action. `@v5` is its version. |
-| `with` | The settings of the action |
-| `run` | Run a shell command |
 
 ### Step 5. Break it, then fix it
 
@@ -443,11 +517,17 @@ EOF
 git commit -am "Test on three Python versions" && git push  # Push to main.
 ```
 
-| Syntax | Meaning |
-|---|---|
-| `strategy.matrix` | Run the job once for each value in the list |
-| `${{ matrix.python-version }}` | The value of this copy of the job |
-| `"3.11"` in quotes | Needed. Without quotes YAML reads `3.10` as the number `3.1`. |
+Only these lines are new:
+
+| Line | Text | Meaning |
+|---|---|---|
+| 11 | `strategy:` | How to run this job |
+| 12 | `matrix:` | Run the job once for each value in a list |
+| 13 | `python-version: ["3.11", "3.12", "3.13"]` | The list. `python-version` here is a **variable name** that you choose. Three values make three jobs. |
+| 17 | `name: Install Python ${{ matrix.python-version }}` | The value in the title of the step, for example `Install Python 3.11` |
+| 20 | `python-version: ${{ matrix.python-version }}` | The value as the setting of the action |
+
+`${{ ... }}` means: GitHub, put a value here before you run the line. In the first job it becomes `3.11`, in the second `3.12`, in the third `3.13`. Ansible does the same with `{{ ... }}`.
 
 **You should see** three jobs: `test (3.11)`, `test (3.12)` and `test (3.13)`, all green.
 
@@ -489,12 +569,18 @@ EOF
 git add -A && git commit -m "Build an image after the tests" && git push  # Push to main.
 ```
 
-| Syntax | Meaning |
-|---|---|
-| `needs: test` | `package` starts only after **all** `test` jobs have passed |
-| `${{ github.sha }}` | The ID of the commit. Every commit gets its own image tag. |
+![The second job, package: needs test waits for every test job, checkout runs again because it is a new computer, github.sha is replaced by the commit ID, and the last step tries the image](images/package-job.svg)
 
-`package` needs its own checkout, because it runs on its own new computer.
+The line numbers here start at `package:`.
+
+| Line | Text | Meaning |
+|---|---|---|
+| 1 | `package:` | The name of the second job. It is indented as much as `test:`, so it is also inside `jobs:`. |
+| 2 | `needs: test` | Start only after **all** `test` jobs have passed |
+| 3 | `runs-on: ubuntu-latest` | Its own new computer |
+| 5, 6 | `uses: actions/checkout@v5` | Get the code again. The computer of `test` is gone, with everything on it. |
+| 7, 8 | `docker build -t ci-practice:${{ github.sha }} .` | Build the image. `${{ github.sha }}` is the ID of the commit, so every commit gets its own tag. |
+| 9, 10 | `docker run --rm ... python -c "..."` | Start the image and call the function once, to prove that it works |
 
 **You should see** the three test jobs first, then `package`. The step **Run the image** prints `3.0`.
 
