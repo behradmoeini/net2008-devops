@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="498" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">What happens after git push</text>
+<rect x="25" y="75" width="200" height="270" fill="#fff" stroke="#2d526e" stroke-width="2"/>
+<rect x="25" y="75" width="200" height="36" fill="#2d526e" stroke="#2d526e" stroke-width="2"/>
+<text x="125.0" y="99" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Your laptop</text>
+<rect x="45" y="130" width="160" height="46" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="125" y="150" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">calc.py</text>
+<text x="125" y="167" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">the program</text>
+<rect x="45" y="188" width="160" height="46" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="125" y="208" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">test_calc.py</text>
+<text x="125" y="225" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">the tests</text>
+<rect x="45" y="246" width="160" height="46" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="125" y="266" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">ci.yml</text>
+<text x="125" y="283" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">the workflow</text>
+<text x="125" y="322" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">You commit all three files</text>
+<rect x="305" y="75" width="200" height="270" fill="#fff" stroke="#2d526e" stroke-width="2"/>
+<rect x="305" y="75" width="200" height="36" fill="#2d526e" stroke="#2d526e" stroke-width="2"/>
+<text x="405.0" y="99" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">GitHub repository</text>
+<rect x="325" y="130" width="160" height="60" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="405" y="155" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">main branch</text>
+<text x="405" y="174" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">your commit arrives</text>
+<rect x="325" y="232" width="160" height="60" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
+<text x="405" y="257" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">reads ci.yml</text>
+<text x="405" y="276" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">&quot;on: push&quot; matches</text>
+<path d="M405 190 V228" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="585" y="75" width="290" height="270" fill="#fff" stroke="#78b83e" stroke-width="2"/>
+<rect x="585" y="75" width="290" height="36" fill="#78b83e" stroke="#78b83e" stroke-width="2"/>
+<text x="730.0" y="99" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Runner: a new, empty computer</text>
+<rect x="605" y="124" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
+<text x="617" y="146" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Get the code</text>
+<text x="846" y="146" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">actions/checkout</text>
+<rect x="605" y="166" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
+<text x="617" y="188" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Install Python</text>
+<text x="846" y="188" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">actions/setup-python</text>
+<rect x="605" y="208" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
+<text x="617" y="230" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Install tools</text>
+<text x="846" y="230" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">pip install pytest ruff</text>
+<rect x="605" y="250" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
+<text x="617" y="272" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Lint</text>
+<text x="846" y="272" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">ruff check .</text>
+<rect x="605" y="292" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
+<text x="617" y="314" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Test</text>
+<text x="846" y="314" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">pytest -q</text>
+<path d="M225 211 H301" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M505 262 H581" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="263" cy="190" r="13" fill="#e8833a"/><text x="263" y="195" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="263" y="240" font-size="12" font-weight="700" fill="#33475b" text-anchor="middle">git push</text>
+<circle cx="430" cy="210" r="13" fill="#e8833a"/><text x="430" y="215" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<circle cx="543" cy="241" r="13" fill="#e8833a"/><text x="543" y="246" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="543" y="290" font-size="12" font-weight="700" fill="#33475b" text-anchor="middle">starts a job</text>
+<path d="M730 345 V380 H405 V349" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="568" cy="380" r="13" fill="#e8833a"/><text x="568" y="385" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="480" y="398" font-size="12" font-weight="700" fill="#33475b" text-anchor="middle">sends the result back</text>
+<rect x="130" y="405" width="300" height="54" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="280" y="428" font-size="14" font-weight="700" fill="#3d6b16" text-anchor="middle">Every step passed: green check</text>
+<text x="280" y="447" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">the commit is safe to use</text>
+<rect x="470" y="405" width="300" height="54" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<text x="620" y="428" font-size="14" font-weight="700" fill="#9c2b1e" text-anchor="middle">One step failed: red cross</text>
+<text x="620" y="447" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">later steps do not run, you get an email</text>
+<text x="450" y="484" font-size="13" font-weight="400" fill="#4a6178" text-anchor="middle">The runner is deleted when the job ends. The next push gets a new one.</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="428" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">Break it on a branch, fix it on the branch</text>
+<path d="M90 130 H850" stroke="#78b83e" stroke-width="5"/><text x="35" y="135" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">main</text>
+<path d="M190 130 C230 130 220 250 270 250 H700" stroke="#e8833a" stroke-width="5" fill="none"/><text x="35" y="255" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">break-it</text>
+<circle cx="120" cy="130" r="11" fill="#78b83e" stroke="#fff" stroke-width="3"/><circle cx="190" cy="130" r="11" fill="#78b83e" stroke="#fff" stroke-width="3"/><circle cx="330" cy="250" r="11" fill="#d0493a" stroke="#fff" stroke-width="3"/><circle cx="600" cy="250" r="11" fill="#e8833a" stroke="#fff" stroke-width="3"/><circle cx="190" cy="98" r="11" fill="#2f9e44"/><path d="M185 98 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="225" y="103" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">main is green</text>
+<circle cx="250" cy="215" r="13" fill="#e8833a"/><text x="250" y="220" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="200" y="178" font-size="12" font-weight="400" fill="#4a6178" text-anchor="end">git switch -c</text>
+<text x="200" y="196" font-size="12" font-weight="400" fill="#4a6178" text-anchor="end">break-it</text>
+<text x="330" y="285" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">commit the bug</text>
+<circle cx="330" cy="306" r="13" fill="#e8833a"/><text x="330" y="311" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="380" y="160" width="170" height="64" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<circle cx="402" cy="192" r="11" fill="#d0493a"/><path d="M398 188 l8 8 M406 188 l-8 8" stroke="#fff" stroke-width="2.5"/>
+<text x="476" y="188" font-size="14" font-weight="700" fill="#9c2b1e" text-anchor="middle">Pull request</text>
+<text x="476" y="207" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">checks failed</text>
+<circle cx="380" cy="160" r="13" fill="#e8833a"/><text x="380" y="165" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="600" y="285" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">git revert</text>
+<circle cx="600" cy="306" r="13" fill="#e8833a"/><text x="600" y="311" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="650" y="160" width="170" height="64" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<circle cx="672" cy="192" r="11" fill="#2f9e44"/><path d="M667 192 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="746" y="188" font-size="14" font-weight="700" fill="#3d6b16" text-anchor="middle">Pull request</text>
+<text x="746" y="207" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">checks passed</text>
+<circle cx="650" cy="160" r="13" fill="#e8833a"/><text x="650" y="165" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<path d="M330 239 L392 226" stroke="#33475b" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M600 239 L662 226" stroke="#33475b" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="90" y="340" width="720" height="50" fill="#fff" stroke="#9fb6c8" stroke-width="2"/>
+<text x="450.0" y="370.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">main was never broken. The bug lived only on the branch.</text>
+<text x="450" y="414" font-size="13" font-weight="400" fill="#4a6178" text-anchor="middle">A pull request asks: may this branch go into main? CI answers with a check or a cross.</text>
+</svg>

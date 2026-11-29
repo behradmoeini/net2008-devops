@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="348" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">How a test checks your code</text>
+<rect x="30" y="80" width="250" height="84" fill="#1f2d3d" stroke="#1f2d3d" stroke-width="2"/>
+<text x="42" y="101" font-size="12" font-weight="400" fill="#8fa3b5" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"># test_calc.py</text>
+<text x="42" y="123" font-size="12" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">def test_average_of_three():</text>
+<text x="42" y="145" font-size="12" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    assert average([1,2,3]) == 2</text>
+<text x="155" y="180" font-size="13" font-weight="400" fill="#4a6178" text-anchor="middle">You write what must be true</text>
+<path d="M280 120 H338" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="309" cy="98" r="13" fill="#e8833a"/><text x="309" y="103" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="342" y="85" width="200" height="70" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="442.0" y="117.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">average([1, 2, 3])</text>
+<text x="442.0" y="135.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">pytest calls your function</text>
+<path d="M542 120 H600" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="571" cy="98" r="13" fill="#e8833a"/><text x="571" y="103" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="604" y="85" width="266" height="70" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
+<text x="737.0" y="117.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">the answer == 2 ?</text>
+<text x="737.0" y="135.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">assert compares</text>
+<path d="M670 155 V208" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="640" y="188" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">yes</text>
+<path d="M804 155 V208" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="832" y="188" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">no</text>
+<rect x="560" y="212" width="200" height="66" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<circle cx="585" cy="245" r="11" fill="#2f9e44"/><path d="M580 245 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="675" y="240" font-size="15" font-weight="700" fill="#3d6b16" text-anchor="middle">PASSED</text>
+<text x="675" y="260" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">shown as a dot: .</text>
+<rect x="770" y="212" width="112" height="66" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<circle cx="790" cy="232" r="11" fill="#d0493a"/><path d="M786 228 l8 8 M794 228 l-8 8" stroke="#fff" stroke-width="2.5"/>
+<text x="838" y="240" font-size="14" font-weight="700" fill="#9c2b1e" text-anchor="middle">FAILED</text>
+<text x="826" y="262" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">shown as: F</text>
+<rect x="30" y="212" width="490" height="66" fill="#fff" stroke="#9fb6c8" stroke-width="2"/>
+<text x="275.0" y="242.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">pytest finds every function whose name starts with test_</text>
+<text x="275.0" y="260.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">in every file whose name starts with test_</text>
+<text x="450" y="320" font-size="14" font-weight="400" fill="#4a6178" text-anchor="middle">One F is enough: pytest ends with an error, and the pipeline turns red.</text>
+</svg>

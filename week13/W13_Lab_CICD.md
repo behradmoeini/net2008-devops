@@ -1,7 +1,7 @@
 # Week 13 Lab: A CI Pipeline for Bytown Fleet Tools
 **NET2008 DevOps · Algonquin College**
 
-This lab is graded (2% of final grade). You write a small Python module with tests on **your own laptop**, then build a pipeline for it in **GitHub Actions** and in **Jenkins** (a container on your laptop). You break the build on purpose and fix it.
+This lab is graded (3% of final grade). You write a small Python module with tests on **your own laptop**, then build a pipeline for it in **GitHub Actions** and in **Jenkins** (a container on your laptop). You break the build on purpose and fix it.
 
 **Rules**
 
@@ -36,6 +36,8 @@ printf '.venv/\n__pycache__/\n.pytest_cache/\n.ruff_cache/\n' > .gitignore  # Do
 
 ---
 ## Part 1. The module and its tests (5 points)
+
+![How a test checks your code: pytest calls your function and assert compares the answer. Equal is a dot, different is F](images/test-checks-code.svg)
 
 The module has your seed written in it. The shell inserts it:
 
@@ -98,6 +100,10 @@ pytest -q 2>&1 | tee evidence/part1-pytest.txt  # Run the tests and save the out
 ---
 ## Part 2. GitHub Actions (6 points)
 
+You build the same path as in the lecture: your push starts a runner, and the runner checks your code. This time there are two Python versions, and `package` waits for both.
+
+![What happens after git push: GitHub reads ci.yml, starts a runner, the runner does the steps and sends the result back](images/push-to-result.svg)
+
 Create the workflow. Your seed goes in an environment variable, and the image tag uses it:
 
 ```bash
@@ -124,9 +130,9 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - name: Get the code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Install Python \${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: \${{ matrix.python-version }}
       - name: Install the tools
@@ -141,7 +147,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Build the image
         run: |
           printf 'FROM python:3.12-slim\nCOPY fleet.py /app/fleet.py\nWORKDIR /app\n' > Dockerfile
@@ -169,7 +175,11 @@ git remote add origin git@github.com:YOUR-USERNAME/bytown-ci.git  # Link the Git
 git push -u origin main  # Upload. The push starts the workflow.
 ```
 
-Open `https://github.com/YOUR-USERNAME/bytown-ci/actions`. Wait until the run **CI** is green (three check marks in the graph: two `test` jobs and `package`). Click the run and copy its address from the browser. It looks like `https://github.com/YOUR-USERNAME/bytown-ci/actions/runs/1234567890`. Save it:
+Open `https://github.com/YOUR-USERNAME/bytown-ci/actions`. Wait until the run **CI** is green (three check marks in the graph: two `test` jobs and `package`). The figure shows where to click:
+
+![Four clicks: the Actions tab, the title of your run, the job, a step](images/actions-page.svg)
+
+Click the run and copy its address from the browser. It looks like `https://github.com/YOUR-USERNAME/bytown-ci/actions/runs/1234567890`. Save it:
 
 ```bash
 echo "https://github.com/YOUR-USERNAME/bytown-ci/actions/runs/PASTE-THE-NUMBER" > evidence/actions-green.txt  # Save the address of the green run. Replace the parts in capitals.
@@ -179,6 +189,8 @@ echo "https://github.com/YOUR-USERNAME/bytown-ci/actions/runs/PASTE-THE-NUMBER" 
 ## Part 3. Break it and fix it (2 points)
 
 On a branch, break the code, push, and watch the pull request go red:
+
+![On the branch break-it you commit a bug, the pull request turns red, you revert, and it turns green](images/pr-red-green.svg)
 
 ```bash
 git switch -c break-it  # Create a branch for the experiment.
@@ -211,8 +223,12 @@ git switch main && git merge break-it && git push  # Bring the branch (bug and r
 ---
 ## Part 4. Jenkins (5 points)
 
+![Jenkins runs in one container on your laptop and clones your repository from GitHub](images/jenkins-container.svg)
+
+**If Jenkins is already installed from the lecture,** run `docker start jenkins` and go to the Jenkinsfile. Your user and plug-ins are still there.
+
 ```bash
-docker run -d --name jenkins -p 8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk17  # Start Jenkins (as in the lecture). If the name exists, run docker start jenkins instead.
+docker run -d --name jenkins -p 8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk21  # Start Jenkins (as in the lecture). If the name exists, run docker start jenkins instead.
 ```
 
 ```bash
@@ -222,6 +238,8 @@ docker exec -u root jenkins sh -c "apt-get update -qq && apt-get install -y -qq 
 ```bash
 docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword  # The one-time password. Open http://localhost:8080 and finish the setup (suggested plug-ins, admin user).
 ```
+
+![The five setup screens of Jenkins](images/jenkins-setup.svg)
 
 Create the Jenkinsfile. The stage names include your seed:
 
@@ -262,10 +280,28 @@ EOF
 git add Jenkinsfile && git commit -m "Add Jenkinsfile" && git push  # Push the Jenkinsfile to main.
 ```
 
-In Jenkins: **New Item**, name **`bytown-ci`**, type **Pipeline**. Pipeline definition: **Pipeline script from SCM**, SCM **Git**, Repository URL `https://github.com/YOUR-USERNAME/bytown-ci.git`, Branch `*/main`, Script Path `Jenkinsfile`. Save and click **Build Now**. When build `#1` is green, save its log:
+In Jenkins, click **New Item** and create the job. Follow the figure, but use **`bytown-ci`** as the name and in the URL:
+
+![Create the Jenkins job click by click: name, Pipeline, OK, then Pipeline script from SCM, Git, Repository URL, branch, Jenkinsfile, Save](images/jenkins-job.svg)
+
+| Field | Value |
+|---|---|
+| Item name | `bytown-ci` |
+| Type | **Pipeline** |
+| Definition | **Pipeline script from SCM** |
+| SCM | **Git** |
+| Repository URL | `https://github.com/YOUR-USERNAME/bytown-ci.git` |
+| Branch Specifier | `*/main` |
+| Script Path | `Jenkinsfile` |
+
+Save and click **Build Now**. If the build is red, read **Console Output**, fix the problem, push, and click **Build Now** again. Save the log of your **green** build:
 
 ```bash
-docker exec jenkins cat /var/jenkins_home/jobs/bytown-ci/builds/1/log > evidence/jenkins-console.txt  # Copy the console log of build 1 into your evidence folder.
+export BUILD=1  # The number of your green build. Replace 1 if your green build has another number.
+```
+
+```bash
+docker exec jenkins cat /var/jenkins_home/jobs/bytown-ci/builds/$BUILD/log > evidence/jenkins-console.txt  # Copy the console log of that build into your evidence folder.
 ```
 
 ```bash
@@ -318,7 +354,7 @@ git add -A && git commit -m "Week 13 lab: ci" && git push  # Save the last chang
 2. Open **Week 13 Lab Submission** on Brightspace and submit **only the URL** of the repository.
 3. Do not push after the deadline.
 
-## Marking (20 points = 2%)
+## Marking (20 points = 3%)
 
 | Part | What | Points |
 |---|---|---|
@@ -341,5 +377,5 @@ git add -A && git commit -m "Week 13 lab: ci" && git push  # Save the last chang
 | Pull request stays yellow | Wait a minute. Checks need time to start. |
 | Jenkins: `python3: not found` | You skipped the `apt-get install` command. |
 | Jenkins: `Repository not found` | Use the `https://` address of your **public** repository. |
-| `builds/1/log: No such file` | The job is not named `bytown-ci`, or build 1 did not run. Check the name. |
+| `log: No such file` | The job is not named `bytown-ci`, or that build number does not exist. Check both. |
 | `docker: Cannot connect to the Docker daemon` | Start Docker Desktop. |

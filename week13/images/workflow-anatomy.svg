@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="498" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">Read a workflow file: five parts</text>
+<rect x="30" y="70" width="400" height="385" fill="#1f2d3d" stroke="#1f2d3d" stroke-width="2"/>
+<rect x="38" y="81.0" width="384" height="24.5" fill="#f2c14e" fill-opacity="0.16"/><rect x="38" y="81.0" width="5" height="24.5" fill="#f2c14e"/>
+<rect x="38" y="130.0" width="384" height="98.0" fill="#4ab8e8" fill-opacity="0.16"/><rect x="38" y="130.0" width="5" height="98.0" fill="#4ab8e8"/>
+<rect x="38" y="277.0" width="384" height="24.5" fill="#78b83e" fill-opacity="0.16"/><rect x="38" y="277.0" width="5" height="24.5" fill="#78b83e"/>
+<rect x="38" y="301.5" width="384" height="24.5" fill="#e8833a" fill-opacity="0.16"/><rect x="38" y="301.5" width="5" height="24.5" fill="#e8833a"/>
+<rect x="38" y="326.0" width="384" height="122.5" fill="#c08be0" fill-opacity="0.16"/><rect x="38" y="326.0" width="5" height="122.5" fill="#c08be0"/>
+<text x="54" y="98.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">name: CI</text>
+<text x="54" y="122.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="54" y="147.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">on:</text>
+<text x="54" y="171.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  push:</text>
+<text x="54" y="196.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    branches: [main]</text>
+<text x="54" y="220.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  pull_request:</text>
+<text x="54" y="245.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="54" y="269.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">jobs:</text>
+<text x="54" y="294.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  test:</text>
+<text x="54" y="318.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    runs-on: ubuntu-latest</text>
+<text x="54" y="343.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    steps:</text>
+<text x="54" y="367.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - name: Get the code</text>
+<text x="54" y="392.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        uses: actions/checkout@v5</text>
+<text x="54" y="416.5" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - name: Test</text>
+<text x="54" y="441.0" font-size="14" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        run: pytest -q</text>
+<path d="M422 93.25 H450 L470 98 H490" stroke="#f2c14e" stroke-width="2.5" fill="none"/>
+<rect x="490" y="72" width="385" height="52" fill="#fff" stroke="#f2c14e" stroke-width="2"/>
+<rect x="490" y="72" width="36" height="52" fill="#f2c14e" stroke="#f2c14e" stroke-width="2"/>
+<text x="508" y="104" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="538" y="94" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">name</text>
+<text x="538" y="113" font-size="13" font-weight="400" fill="#4a6178" text-anchor="start">The title you see in the Actions tab</text>
+<path d="M422 179.0 H450 L470 174 H490" stroke="#4ab8e8" stroke-width="2.5" fill="none"/>
+<rect x="490" y="148" width="385" height="52" fill="#fff" stroke="#4ab8e8" stroke-width="2"/>
+<rect x="490" y="148" width="36" height="52" fill="#4ab8e8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="508" y="180" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="538" y="170" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">on: when to run</text>
+<text x="538" y="189" font-size="13" font-weight="400" fill="#4a6178" text-anchor="start">Every push to main, and every pull request</text>
+<path d="M422 289.25 H450 L470 274 H490" stroke="#78b83e" stroke-width="2.5" fill="none"/>
+<rect x="490" y="248" width="385" height="52" fill="#fff" stroke="#78b83e" stroke-width="2"/>
+<rect x="490" y="248" width="36" height="52" fill="#78b83e" stroke="#78b83e" stroke-width="2"/>
+<text x="508" y="280" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="538" y="270" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">job: what runs together</text>
+<text x="538" y="289" font-size="13" font-weight="400" fill="#4a6178" text-anchor="start">A job called test. One job = one new computer.</text>
+<path d="M422 313.75 H450 L470 338 H490" stroke="#e8833a" stroke-width="2.5" fill="none"/>
+<rect x="490" y="312" width="385" height="52" fill="#fff" stroke="#e8833a" stroke-width="2"/>
+<rect x="490" y="312" width="36" height="52" fill="#e8833a" stroke="#e8833a" stroke-width="2"/>
+<text x="508" y="344" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="538" y="334" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">runs-on: where it runs</text>
+<text x="538" y="353" font-size="13" font-weight="400" fill="#4a6178" text-anchor="start">A new Ubuntu virtual machine from GitHub</text>
+<path d="M422 387.25 H450 L470 410 H490" stroke="#c08be0" stroke-width="2.5" fill="none"/>
+<rect x="490" y="384" width="385" height="52" fill="#fff" stroke="#c08be0" stroke-width="2"/>
+<rect x="490" y="384" width="36" height="52" fill="#c08be0" stroke="#c08be0" stroke-width="2"/>
+<text x="508" y="416" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="538" y="406" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">steps: what to do, in order</text>
+<text x="538" y="425" font-size="13" font-weight="400" fill="#4a6178" text-anchor="start">uses = a ready-made action.  run = a shell command.</text>
+<text x="450" y="482" font-size="13" font-weight="400" fill="#4a6178" text-anchor="middle">Indentation shows what is inside what. Use spaces, never tabs.</text>
+</svg>

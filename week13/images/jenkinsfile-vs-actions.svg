@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="518" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">The same pipeline in two languages</text>
+<text x="225" y="72" font-size="15" font-weight="700" fill="#33475b" text-anchor="middle">Jenkinsfile (Jenkins)</text>
+<text x="675" y="72" font-size="15" font-weight="700" fill="#33475b" text-anchor="middle">ci.yml (GitHub Actions)</text>
+<rect x="30" y="84" width="360" height="402" fill="#1f2d3d" stroke="#1f2d3d" stroke-width="2"/>
+<text x="42" y="105" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">pipeline {</text>
+<text x="42" y="129" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    agent any</text>
+<text x="42" y="153" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    triggers {</text>
+<text x="42" y="177" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        pollSCM(&#x27;* * * * *&#x27;)</text>
+<text x="42" y="201" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    }</text>
+<text x="42" y="225" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    stages {</text>
+<text x="42" y="249" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        stage(&#x27;Test&#x27;) {</text>
+<text x="42" y="273" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">            steps {</text>
+<text x="42" y="297" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">                sh &#x27;python3 -m pytest -q&#x27;</text>
+<text x="42" y="321" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">            }</text>
+<text x="42" y="345" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        }</text>
+<text x="42" y="369" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    }</text>
+<text x="42" y="393" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    post {</text>
+<text x="42" y="417" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        always { echo &#x27;Done&#x27; }</text>
+<text x="42" y="441" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    }</text>
+<text x="42" y="465" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">}</text>
+<rect x="510" y="84" width="360" height="354" fill="#1f2d3d" stroke="#1f2d3d" stroke-width="2"/>
+<text x="522" y="105" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">name: CI</text>
+<text x="522" y="129" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="522" y="153" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">on:</text>
+<text x="522" y="177" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  push:</text>
+<text x="522" y="201" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    branches: [main]</text>
+<text x="522" y="225" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="522" y="249" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">jobs:</text>
+<text x="522" y="273" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  test:</text>
+<text x="522" y="297" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    runs-on: ubuntu-latest</text>
+<text x="522" y="321" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="522" y="345" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    steps:</text>
+<text x="522" y="369" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - uses: actions/checkout@v5</text>
+<text x="522" y="393" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - run: pip install pytest</text>
+<text x="522" y="417" font-size="13" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - run: pytest -q</text>
+<rect x="36" y="114" width="348" height="24" fill="#e8833a" fill-opacity="0.22"/><rect x="36" y="114" width="5" height="24" fill="#e8833a"/>
+<rect x="516" y="282" width="348" height="24" fill="#e8833a" fill-opacity="0.22"/><rect x="516" y="282" width="5" height="24" fill="#e8833a"/>
+<path d="M384 126.0 L412 126.0 L488 294.0 H516" stroke="#e8833a" stroke-width="2.5" fill="none"/><rect x="412" y="199.0" width="76" height="22" fill="#fff" stroke="#e8833a" stroke-width="2"/><text x="450" y="215.0" font-size="12.5" font-weight="700" fill="#33475b" text-anchor="middle">where</text>
+<rect x="36" y="138" width="348" height="72" fill="#4ab8e8" fill-opacity="0.22"/><rect x="36" y="138" width="5" height="72" fill="#4ab8e8"/>
+<rect x="516" y="138" width="348" height="72" fill="#4ab8e8" fill-opacity="0.22"/><rect x="516" y="138" width="5" height="72" fill="#4ab8e8"/>
+<path d="M384 174.0 L412 174.0 L488 174.0 H516" stroke="#4ab8e8" stroke-width="2.5" fill="none"/><rect x="412" y="163.0" width="76" height="22" fill="#fff" stroke="#4ab8e8" stroke-width="2"/><text x="450" y="179.0" font-size="12.5" font-weight="700" fill="#33475b" text-anchor="middle">when</text>
+<rect x="36" y="282" width="348" height="24" fill="#78b83e" fill-opacity="0.22"/><rect x="36" y="282" width="5" height="24" fill="#78b83e"/>
+<rect x="516" y="402" width="348" height="24" fill="#78b83e" fill-opacity="0.22"/><rect x="516" y="402" width="5" height="24" fill="#78b83e"/>
+<path d="M384 294.0 L412 294.0 L488 414.0 H516" stroke="#78b83e" stroke-width="2.5" fill="none"/><rect x="412" y="343.0" width="76" height="22" fill="#fff" stroke="#78b83e" stroke-width="2"/><text x="450" y="359.0" font-size="12.5" font-weight="700" fill="#33475b" text-anchor="middle">command</text>
+<text x="450" y="505" font-size="13" font-weight="400" fill="#4a6178" text-anchor="middle">Colour shows the same idea. Jenkins gets the code by itself, so the Jenkinsfile has no checkout step.</text>
+</svg>

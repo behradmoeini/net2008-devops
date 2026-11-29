@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="398" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">needs: wait for the tests before you build</text>
+<text x="30" y="142" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">All tests pass</text>
+<rect x="180" y="80" width="170" height="34" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="255" y="102" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">test (3.11)</text>
+<circle cx="332" cy="97" r="9" fill="#2f9e44"/><path d="M327 97 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<path d="M350 97 C390 97 400 139 440 139" stroke="#33475b" stroke-width="2" fill="none"/><rect x="180" y="122" width="170" height="34" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="255" y="144" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">test (3.12)</text>
+<circle cx="332" cy="139" r="9" fill="#2f9e44"/><path d="M327 139 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<path d="M350 139 C390 139 400 139 440 139" stroke="#33475b" stroke-width="2" fill="none"/><rect x="180" y="164" width="170" height="34" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="255" y="186" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">test (3.13)</text>
+<circle cx="332" cy="181" r="9" fill="#2f9e44"/><path d="M327 181 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<path d="M350 181 C390 181 400 139 440 139" stroke="#33475b" stroke-width="2" fill="none"/><path d="M438 139 H476" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="440" y="118" font-size="12.5" font-weight="700" fill="#33475b" text-anchor="middle">needs: test</text>
+<rect x="480" y="108" width="170" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="560" y="144" font-size="15" font-weight="700" fill="#33475b" text-anchor="middle">package</text>
+<circle cx="632" cy="139" r="11" fill="#2f9e44"/><path d="M627 139 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="672" y="135" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">docker build, then</text>
+<text x="672" y="155" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">docker run to try it.</text>
+<text x="30" y="287" font-size="15" font-weight="700" fill="#33475b" text-anchor="start">One test fails</text>
+<rect x="180" y="225" width="170" height="34" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="255" y="247" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">test (3.11)</text>
+<circle cx="332" cy="242" r="9" fill="#2f9e44"/><path d="M327 242 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<path d="M350 242 C390 242 400 284 440 284" stroke="#33475b" stroke-width="2" fill="none"/><rect x="180" y="267" width="170" height="34" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<text x="255" y="289" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">test (3.12)</text>
+<circle cx="332" cy="284" r="9" fill="#d0493a"/><path d="M328 280 l8 8 M336 280 l-8 8" stroke="#fff" stroke-width="2.5"/>
+<path d="M350 284 C390 284 400 284 440 284" stroke="#33475b" stroke-width="2" fill="none"/><rect x="180" y="309" width="170" height="34" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="255" y="331" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">test (3.13)</text>
+<circle cx="332" cy="326" r="9" fill="#2f9e44"/><path d="M327 326 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<path d="M350 326 C390 326 400 284 440 284" stroke="#33475b" stroke-width="2" fill="none"/><path d="M438 284 H476" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="440" y="263" font-size="12.5" font-weight="700" fill="#33475b" text-anchor="middle">needs: test</text>
+<rect x="480" y="253" width="170" height="62" fill="#eef1f4" stroke="#c3ccd5" stroke-width="2"/>
+<text x="560" y="289" font-size="15" font-weight="700" fill="#7d8995" text-anchor="middle">package</text>
+<circle cx="632" cy="284" r="11" fill="#9aa5b1"/><path d="M627 289 l10 -10" stroke="#fff" stroke-width="2.5"/>
+<text x="672" y="280" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Skipped. No image is built</text>
+<text x="672" y="300" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">from broken code.</text>
+<text x="450" y="385" font-size="13.5" font-weight="400" fill="#4a6178" text-anchor="middle">Without needs, package would start at the same time as the tests.</text>
+</svg>

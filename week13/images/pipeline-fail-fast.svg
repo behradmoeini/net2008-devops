@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="328" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">A pipeline stops at the first red stage</text>
+<text x="25" y="115" font-size="14" font-weight="700" fill="#33475b" text-anchor="start">Good change</text>
+<rect x="150" y="80" width="104" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="202" y="106" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">checkout</text>
+<text x="202" y="126" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">1 s</text>
+<path d="M254 111 H271" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="254" cy="80" r="11" fill="#2f9e44"/><path d="M249 80 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<rect x="273" y="80" width="104" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="325" y="106" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">install</text>
+<text x="325" y="126" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">15 s</text>
+<path d="M377 111 H394" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="377" cy="80" r="11" fill="#2f9e44"/><path d="M372 80 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<rect x="396" y="80" width="104" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="448" y="106" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">lint</text>
+<text x="448" y="126" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">2 s</text>
+<path d="M500 111 H517" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="500" cy="80" r="11" fill="#2f9e44"/><path d="M495 80 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<rect x="519" y="80" width="104" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="571" y="106" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">test</text>
+<text x="571" y="126" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">10 s</text>
+<path d="M623 111 H640" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="623" cy="80" r="11" fill="#2f9e44"/><path d="M618 80 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<rect x="642" y="80" width="104" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="694" y="106" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">build image</text>
+<text x="694" y="126" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">60 s</text>
+<path d="M746 111 H763" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="746" cy="80" r="11" fill="#2f9e44"/><path d="M741 80 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<rect x="765" y="80" width="104" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="817" y="106" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">deploy</text>
+<text x="817" y="126" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">120 s</text>
+<circle cx="869" cy="80" r="11" fill="#2f9e44"/><path d="M864 80 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="25" y="220" font-size="14" font-weight="700" fill="#33475b" text-anchor="start">Broken change</text>
+<rect x="150" y="185" width="104" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="202" y="211" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">checkout</text>
+<text x="202" y="231" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">1 s</text>
+<path d="M254 216 H271" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="254" cy="185" r="11" fill="#2f9e44"/><path d="M249 185 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<rect x="273" y="185" width="104" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="325" y="211" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">install</text>
+<text x="325" y="231" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">15 s</text>
+<path d="M377 216 H394" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="377" cy="185" r="11" fill="#2f9e44"/><path d="M372 185 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<rect x="396" y="185" width="104" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="448" y="211" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">lint</text>
+<text x="448" y="231" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">2 s</text>
+<path d="M500 216 H517" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="500" cy="185" r="11" fill="#2f9e44"/><path d="M495 185 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<rect x="519" y="185" width="104" height="62" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<text x="571" y="211" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">test</text>
+<text x="571" y="231" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">10 s</text>
+<path d="M623 216 H640" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="623" cy="185" r="11" fill="#d0493a"/><path d="M619 181 l8 8 M627 181 l-8 8" stroke="#fff" stroke-width="2.5"/>
+<rect x="642" y="185" width="104" height="62" fill="#eef1f4" stroke="#c3ccd5" stroke-width="2"/>
+<text x="694" y="211" font-size="13" font-weight="700" fill="#9aa5b1" text-anchor="middle">build image</text>
+<text x="694" y="231" font-size="12" font-weight="400" fill="#9aa5b1" text-anchor="middle">not run</text>
+<path d="M746 216 H763" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="765" y="185" width="104" height="62" fill="#eef1f4" stroke="#c3ccd5" stroke-width="2"/>
+<text x="817" y="211" font-size="13" font-weight="700" fill="#9aa5b1" text-anchor="middle">deploy</text>
+<text x="817" y="231" font-size="12" font-weight="400" fill="#9aa5b1" text-anchor="middle">not run</text>
+<text x="450" y="290" font-size="14" font-weight="400" fill="#4a6178" text-anchor="middle">Fail fast: quick checks come first, slow stages last. The broken change never reaches build or deploy.</text>
+</svg>

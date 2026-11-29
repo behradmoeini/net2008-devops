@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="468" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">Find your run on GitHub: four clicks</text>
+<rect x="25" y="70" width="410" height="170" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="25" y="70" width="410" height="28" fill="#e6ebf0" stroke="#9aa5b1" stroke-width="1.5"/>
+<circle cx="41" cy="84" r="4.5" fill="#e57373"/><circle cx="56" cy="84" r="4.5" fill="#f2c14e"/><circle cx="71" cy="84" r="4.5" fill="#81c784"/><text x="95" y="89" font-size="12" font-weight="400" fill="#4a6178" text-anchor="start">github.com/YOUR-USERNAME/ci-practice</text>
+<text x="55" y="128" font-size="13" font-weight="400" fill="#33475b" text-anchor="middle">Code</text>
+<text x="115" y="128" font-size="13" font-weight="400" fill="#33475b" text-anchor="middle">Issues</text>
+<text x="198" y="128" font-size="13" font-weight="400" fill="#33475b" text-anchor="middle">Pull requests</text>
+<text x="305" y="128" font-size="13" font-weight="700" fill="#e8833a" text-anchor="middle">Actions</text>
+<text x="385" y="128" font-size="13" font-weight="400" fill="#33475b" text-anchor="middle">Settings</text>
+<path d="M275 138 H335" stroke="#e8833a" stroke-width="3"/><circle cx="305" cy="160" r="13" fill="#e8833a"/><text x="305" y="165" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="230" y="205" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">Click the Actions tab</text>
+<rect x="465" y="70" width="410" height="170" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="465" y="70" width="410" height="28" fill="#e6ebf0" stroke="#9aa5b1" stroke-width="1.5"/>
+<circle cx="481" cy="84" r="4.5" fill="#e57373"/><circle cx="496" cy="84" r="4.5" fill="#f2c14e"/><circle cx="511" cy="84" r="4.5" fill="#81c784"/><text x="535" y="89" font-size="12" font-weight="400" fill="#4a6178" text-anchor="start">Actions: all workflows</text>
+<rect x="485" y="115" width="370" height="48" fill="#f7f9fb" stroke="#c3ccd5" stroke-width="1"/>
+<circle cx="508" cy="139" r="11" fill="#2f9e44"/><path d="M503 139 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="530" y="135" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Add the first workflow</text>
+<text x="530" y="153" font-size="11.5" font-weight="400" fill="#4a6178" text-anchor="start">CI #1: commit a1b2c3d pushed</text>
+<text x="842" y="143" font-size="12" font-weight="400" fill="#4a6178" text-anchor="end">main</text>
+<circle cx="842" cy="183" r="13" fill="#e8833a"/><text x="842" y="188" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="660" y="205" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">Click the title of your run</text>
+<rect x="25" y="260" width="410" height="170" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="25" y="260" width="410" height="28" fill="#e6ebf0" stroke="#9aa5b1" stroke-width="1.5"/>
+<circle cx="41" cy="274" r="4.5" fill="#e57373"/><circle cx="56" cy="274" r="4.5" fill="#f2c14e"/><circle cx="71" cy="274" r="4.5" fill="#81c784"/><text x="95" y="279" font-size="12" font-weight="400" fill="#4a6178" text-anchor="start">Run CI #1: summary</text>
+<rect x="150" y="308" width="160" height="50" fill="#f7f9fb" stroke="#c3ccd5" stroke-width="1"/>
+<circle cx="175" cy="333" r="11" fill="#2f9e44"/><path d="M170 333 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="238" y="338" font-size="13" font-weight="700" fill="#33475b" text-anchor="middle">test   8s</text>
+<circle cx="330" cy="333" r="13" fill="#e8833a"/><text x="330" y="338" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="230" y="400" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">Click the job test</text>
+<rect x="465" y="260" width="410" height="170" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="465" y="260" width="410" height="28" fill="#e6ebf0" stroke="#9aa5b1" stroke-width="1.5"/>
+<circle cx="481" cy="274" r="4.5" fill="#e57373"/><circle cx="496" cy="274" r="4.5" fill="#f2c14e"/><circle cx="511" cy="274" r="4.5" fill="#81c784"/><text x="535" y="279" font-size="12" font-weight="400" fill="#4a6178" text-anchor="start">Job test: the steps</text>
+<circle cx="492" cy="306" r="8" fill="#2f9e44"/><path d="M487 306 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="510" y="310" font-size="12.5" font-weight="400" fill="#33475b" text-anchor="start">Set up job</text>
+<circle cx="492" cy="330" r="8" fill="#2f9e44"/><path d="M487 330 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="510" y="334" font-size="12.5" font-weight="700" fill="#33475b" text-anchor="start">Say hello</text>
+<circle cx="492" cy="354" r="8" fill="#2f9e44"/><path d="M487 354 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="510" y="358" font-size="12.5" font-weight="400" fill="#33475b" text-anchor="start">Show the files</text>
+<circle cx="492" cy="378" r="8" fill="#2f9e44"/><path d="M487 378 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="510" y="382" font-size="12.5" font-weight="400" fill="#33475b" text-anchor="start">Complete job</text>
+<rect x="640" y="298" width="220" height="56" fill="#1f2d3d" stroke="#1f2d3d" stroke-width="2"/>
+<text x="652" y="319" font-size="11.5" font-weight="400" fill="#8fa3b5" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">echo &quot;Hello from...&quot;</text>
+<text x="652" y="338" font-size="11.5" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">Hello from the runner</text>
+<circle cx="622" cy="330" r="13" fill="#e8833a"/><text x="622" y="335" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="735" y="380" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">Click a step</text>
+<text x="735" y="400" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">to read its output</text>
+<text x="450" y="455" font-size="13" font-weight="400" fill="#4a6178" text-anchor="middle">Yellow circle: still running.  Green check: passed.  Red cross: failed.</text>
+</svg>

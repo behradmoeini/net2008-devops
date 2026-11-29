@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="398" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">A matrix: one job written once, run three times</text>
+<rect x="30" y="85" width="320" height="258" fill="#1f2d3d" stroke="#1f2d3d" stroke-width="2"/>
+<text x="42" y="106" font-size="12" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">jobs:</text>
+<text x="42" y="126" font-size="12" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  test:</text>
+<text x="42" y="146" font-size="12" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    strategy:</text>
+<text x="42" y="166" font-size="12" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      matrix:</text>
+<text x="42" y="186" font-size="12" font-weight="400" fill="#f2c14e" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        python-version:</text>
+<text x="42" y="206" font-size="12" font-weight="400" fill="#f2c14e" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">          [&quot;3.11&quot;, &quot;3.12&quot;, &quot;3.13&quot;]</text>
+<text x="42" y="226" font-size="12" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    steps:</text>
+<text x="42" y="246" font-size="12" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - uses: actions/setup-python@v6</text>
+<text x="42" y="266" font-size="12" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        with:</text>
+<text x="42" y="286" font-size="12" font-weight="400" fill="#8fd3f4" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">          python-version:</text>
+<text x="42" y="306" font-size="12" font-weight="400" fill="#8fd3f4" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">            ${{ matrix.python-version }}</text>
+<text x="42" y="326" font-size="12" font-weight="400" fill="#eef4f8" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - run: pytest -q</text>
+<path d="M350 210 C410 210 400 120 468 120" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="472" y="85" width="250" height="70" fill="#fff" stroke="#78b83e" stroke-width="2"/>
+<text x="597" y="113" font-size="15" font-weight="700" fill="#33475b" text-anchor="middle">test (3.11)</text>
+<text x="597" y="135" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">its own runner, Python 3.11</text>
+<circle cx="760" cy="120" r="11" fill="#2f9e44"/><path d="M755 120 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="785" y="125" font-size="13" font-weight="400" fill="#33475b" text-anchor="start">passed</text>
+<path d="M350 210 C410 210 400 208 468 208" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="472" y="173" width="250" height="70" fill="#fff" stroke="#78b83e" stroke-width="2"/>
+<text x="597" y="201" font-size="15" font-weight="700" fill="#33475b" text-anchor="middle">test (3.12)</text>
+<text x="597" y="223" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">its own runner, Python 3.12</text>
+<circle cx="760" cy="208" r="11" fill="#2f9e44"/><path d="M755 208 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="785" y="213" font-size="13" font-weight="400" fill="#33475b" text-anchor="start">passed</text>
+<path d="M350 210 C410 210 400 296 468 296" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="472" y="261" width="250" height="70" fill="#fff" stroke="#78b83e" stroke-width="2"/>
+<text x="597" y="289" font-size="15" font-weight="700" fill="#33475b" text-anchor="middle">test (3.13)</text>
+<text x="597" y="311" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">its own runner, Python 3.13</text>
+<circle cx="760" cy="296" r="11" fill="#2f9e44"/><path d="M755 296 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="785" y="301" font-size="13" font-weight="400" fill="#33475b" text-anchor="start">passed</text>
+<text x="450" y="372" font-size="13.5" font-weight="400" fill="#4a6178" text-anchor="middle">The three jobs run at the same time. ${{ matrix.python-version }} is replaced by 3.11, 3.12 and 3.13.</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="398" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">Without CI and with CI</text>
+<rect x="25" y="70" width="850" height="130" fill="#fff" stroke="#b5483c" stroke-width="2"/>
+<rect x="25" y="70" width="850" height="36" fill="#b5483c" stroke="#b5483c" stroke-width="2"/>
+<text x="450.0" y="94" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Without CI: the mistake is found by the customer</text>
+<rect x="45" y="122" width="146" height="62" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
+<text x="118.0" y="150.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">Monday</text>
+<text x="118.0" y="168.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">a bug is added</text>
+<path d="M191 153 H209" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="211" y="122" width="146" height="62" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="284.0" y="150.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">Tuesday</text>
+<text x="284.0" y="168.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">more changes</text>
+<path d="M357 153 H375" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="377" y="122" width="146" height="62" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="450.0" y="150.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">Thursday</text>
+<text x="450.0" y="168.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">more changes</text>
+<path d="M523 153 H541" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="543" y="122" width="146" height="62" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="616.0" y="150.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">Friday</text>
+<text x="616.0" y="168.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">big release</text>
+<path d="M689 153 H707" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="709" y="122" width="146" height="62" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<text x="782.0" y="150.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">Friday night</text>
+<text x="782.0" y="168.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">the site is down</text>
+<rect x="25" y="222" width="850" height="130" fill="#fff" stroke="#4f8a26" stroke-width="2"/>
+<rect x="25" y="222" width="850" height="36" fill="#4f8a26" stroke="#4f8a26" stroke-width="2"/>
+<text x="450.0" y="246" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">With CI: the mistake is found by a machine, in minutes</text>
+<rect x="45" y="274" width="146" height="62" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
+<text x="118.0" y="302.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">10:00</text>
+<text x="118.0" y="320.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">a bug is pushed</text>
+<path d="M191 305 H209" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="211" y="274" width="146" height="62" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="284.0" y="302.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">10:01</text>
+<text x="284.0" y="320.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">CI runs the tests</text>
+<path d="M357 305 H375" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="377" y="274" width="146" height="62" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<text x="450.0" y="302.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">10:02</text>
+<text x="450.0" y="320.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">red cross</text>
+<path d="M523 305 H541" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="543" y="274" width="146" height="62" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="616.0" y="302.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">10:10</text>
+<text x="616.0" y="320.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">you push a fix</text>
+<path d="M689 305 H707" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="709" y="274" width="146" height="62" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="782.0" y="302.0" font-size="14" font-weight="700" fill="#33475b" text-anchor="middle">10:12</text>
+<text x="782.0" y="320.0" font-size="12" font-weight="400" fill="#4a6178" text-anchor="middle">green check</text>
+<text x="450" y="382" font-size="14" font-weight="400" fill="#4a6178" text-anchor="middle">The same bug. The difference is how long it stays hidden.</text>
+</svg>
