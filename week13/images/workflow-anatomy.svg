@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 705" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
 <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
-<rect x="1" y="1" width="898" height="703" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
-<text x="450.0" y="42" font-size="23" fill="#33475b">The CI workflow: five steps in one job</text>
-<rect x="25" y="65" width="450" height="602" fill="#fff" stroke="#2d526e" stroke-width="2"/>
+<rect x="1" y="1" width="898" height="608" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="42" font-size="23" fill="#33475b">The CI workflow: four steps in one job</text>
+<rect x="25" y="65" width="450" height="506" fill="#fff" stroke="#2d526e" stroke-width="2"/>
 <rect x="25" y="65" width="450" height="30" fill="#2d526e" stroke="#2d526e" stroke-width="2"/>
 <text x="250.0" y="86" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">.github/workflows/ci.yml</text>
 <text x="51" y="120" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">1</text>
@@ -32,32 +32,23 @@
 <text x="51" y="408" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">13</text>
 <text x="65" y="408" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        uses:</tspan><tspan fill="#33475b"> actions/checkout@v5</tspan></text>
 <text x="51" y="432" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">14</text>
-<text x="65" y="432" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Install Python</tspan></text>
+<text x="65" y="432" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Install the tools</tspan></text>
 <text x="51" y="456" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">15</text>
-<text x="65" y="456" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        uses:</tspan><tspan fill="#33475b"> actions/setup-python@v6</tspan></text>
+<text x="65" y="456" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> pip install pytest ruff</tspan></text>
 <text x="51" y="480" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">16</text>
-<text x="65" y="480" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        with:</tspan><tspan fill="#33475b"></tspan></text>
+<text x="65" y="480" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Lint</tspan></text>
 <text x="51" y="504" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">17</text>
-<text x="65" y="504" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">          python-version:</tspan><tspan fill="#33475b"> &quot;3.12&quot;</tspan></text>
+<text x="65" y="504" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> ruff check .</tspan></text>
 <text x="51" y="528" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">18</text>
-<text x="65" y="528" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Install the tools</tspan></text>
+<text x="65" y="528" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Test</tspan></text>
 <text x="51" y="552" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">19</text>
-<text x="65" y="552" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> pip install pytest ruff</tspan></text>
-<text x="51" y="576" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">20</text>
-<text x="65" y="576" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Lint</tspan></text>
-<text x="51" y="600" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">21</text>
-<text x="65" y="600" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> ruff check .</tspan></text>
-<text x="51" y="624" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">22</text>
-<text x="65" y="624" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">      - name:</tspan><tspan fill="#33475b"> Test</tspan></text>
-<text x="51" y="648" font-size="11.5" font-weight="400" fill="#9aa5b1" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">23</text>
-<text x="65" y="648" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> pytest -q</tspan></text>
+<text x="65" y="552" font-size="13" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#1d5f8a" font-weight="700">        run:</tspan><tspan fill="#33475b"> pytest -q</tspan></text>
 <rect x="59" y="151" width="404" height="95" fill="none" stroke="#e8833a" stroke-width="2.5" stroke-dasharray="6 4"/>
-<rect x="59" y="271" width="404" height="383" fill="none" stroke="#4ab8e8" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="59" y="271" width="404" height="287" fill="none" stroke="#4ab8e8" stroke-width="2.5" stroke-dasharray="6 4"/>
 <rect x="101" y="367" width="314" height="47" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
-<rect x="101" y="415" width="314" height="95" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="101" y="415" width="314" height="47" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="101" y="463" width="314" height="47" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
 <rect x="101" y="511" width="314" height="47" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
-<rect x="101" y="559" width="314" height="47" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
-<rect x="101" y="607" width="314" height="47" fill="none" stroke="#78b83e" stroke-width="2" stroke-dasharray="6 4"/>
 <rect x="560" y="120" width="315" height="66" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
 <text x="717.5" y="142" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">Trigger</text>
 <text x="717.5" y="161" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">when: a push to main, a pull request</text>
@@ -66,25 +57,21 @@
 <text x="717.5" y="236" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">Job test</text>
 <text x="717.5" y="255" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">where: one new Ubuntu computer</text>
 <path d="M558 247.0 C513.0 247.0 513.0 307 468 307" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<rect x="560" y="326" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
-<text x="717.5" y="348" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">1. Get the code</text>
-<text x="717.5" y="367" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">copy the repository to the runner</text>
-<path d="M558 351.0 C490.0 351.0 490.0 391.0 422 391.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<rect x="560" y="393" width="315" height="66" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
-<text x="717.5" y="415" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">2. Install Python</text>
-<text x="717.5" y="434" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">the runner gets version 3.12</text>
-<path d="M558 426.0 C490.0 426.0 490.0 463.0 422 463.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<rect x="560" y="476" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
-<text x="717.5" y="498" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">3. Install the tools</text>
-<text x="717.5" y="517" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">pytest and ruff, as on your laptop</text>
-<path d="M558 501.0 C490.0 501.0 490.0 535.0 422 535.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<rect x="560" y="536" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
-<text x="717.5" y="558" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">4. Lint</text>
-<text x="717.5" y="577" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">red here: step 5 does not run</text>
-<path d="M558 561.0 C490.0 561.0 490.0 583.0 422 583.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<rect x="560" y="596" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
-<text x="717.5" y="618" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">5. Test</text>
-<text x="717.5" y="637" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">red here: the whole run is red</text>
-<path d="M558 621.0 C490.0 621.0 490.0 631.0 422 631.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<text x="450" y="692" font-size="13.5" font-weight="400" fill="#4a6178" text-anchor="middle">Read it from top to bottom: when, where, then five things to do.</text>
+<rect x="560" y="316" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="717.5" y="338" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">1. Get the code</text>
+<text x="717.5" y="357" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">copy the repository to the runner</text>
+<path d="M558 341.0 C490.0 341.0 490.0 391.0 422 391.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="376" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="717.5" y="398" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">2. Install the tools</text>
+<text x="717.5" y="417" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">pytest and ruff, as on your laptop</text>
+<path d="M558 401.0 C490.0 401.0 490.0 439.0 422 439.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="436" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="717.5" y="458" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">3. Lint</text>
+<text x="717.5" y="477" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">red here: step 4 does not run</text>
+<path d="M558 461.0 C490.0 461.0 490.0 487.0 422 487.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="496" width="315" height="50" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="717.5" y="518" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">4. Test</text>
+<text x="717.5" y="537" font-size="12.5" font-weight="400" fill="#4a6178" text-anchor="middle">red here: the whole run is red</text>
+<path d="M558 521.0 C490.0 521.0 490.0 535.0 422 535.0" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="450" y="592" font-size="13.5" font-weight="400" fill="#4a6178" text-anchor="middle">Read it from top to bottom: when, where, then four things to do.</text>
 </svg>

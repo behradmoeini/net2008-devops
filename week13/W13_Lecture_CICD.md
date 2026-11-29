@@ -168,7 +168,7 @@ Two dots mean that two tests passed. The time, and the space before `[100%]`, ca
 
 **Goal:** GitHub runs the same two checks on every push.
 
-![Step 1: you push calc.py, test_calc.py and ci.yml. Step 2: GitHub reads ci.yml and the trigger matches. Step 3: GitHub starts a job on a runner, a new empty computer, which gets the code, installs Python and the tools, lints and tests. Step 4: the runner sends back a green check or a red cross](images/push-to-result.svg)
+![Step 1: you push calc.py, test_calc.py and ci.yml. Step 2: GitHub reads ci.yml and the trigger matches. Step 3: GitHub starts a job on a runner, a new empty computer, which gets the code, installs the tools, lints and tests. Step 4: the runner sends back a green check or a red cross](images/push-to-result.svg)
 
 A **workflow** is a YAML file in the folder `.github/workflows/`. It says **when** to run (`on`), **where** to run (`runs-on`) and **what** to do (`steps`).
 
@@ -193,10 +193,6 @@ jobs:
     steps:
       - name: Get the code
         uses: actions/checkout@v5
-      - name: Install Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
       - name: Install the tools
         run: pip install pytest ruff
       - name: Lint
@@ -208,7 +204,7 @@ EOF
 
 **2b.** Read it. A box inside a box means that this part belongs to that part:
 
-![The CI workflow in boxes: the trigger on lines 3 to 6, the job test on lines 8 to 23, and its five steps: get the code, install Python, install the tools, lint, test](images/workflow-anatomy.svg)
+![The CI workflow in boxes: the trigger on lines 3 to 6, the job test on lines 8 to 19, and its four steps: get the code, install the tools, lint, test](images/workflow-anatomy.svg)
 
 | Line | Text | Meaning |
 |---|---|---|
@@ -217,10 +213,9 @@ EOF
 | 8, 9 | `jobs:` `test:` | The list of jobs. This file has one job, and you chose its name: `test`. |
 | 10 | `runs-on: ubuntu-latest` | The **runner**: a new Ubuntu virtual machine for this job. It is empty, and it is deleted at the end. |
 | 11 | `steps:` | What to do, in order. Each step starts with a dash and has a `name`. |
-| 13 | `uses: actions/checkout@v5` | `uses` runs a ready-made **action**: here `checkout`, made by `actions` (GitHub), version 5. It copies your repository to the empty runner. |
-| 15 to 17 | `uses: actions/setup-python@v6` | Another action. `with` gives it a setting: the Python version. The quotes keep it text (without them, `3.10` becomes `3.1`). |
-| 19 | `run: pip install pytest ruff` | `run` is a shell command, as you type it on your laptop |
-| 21, 23 | `run: ruff check .` `run: pytest -q` | The two checks. A command that ends with an error makes its step red, and the steps after it do not run. |
+| 13 | `uses: actions/checkout@v5` | Copy your repository to the empty runner. `uses` runs a ready-made tool from GitHub (an **action**). `@v5` is its version. |
+| 15 | `run: pip install pytest ruff` | `run` is a shell command, as you type it on your laptop. The runner already has Python. |
+| 17, 19 | `run: ruff check .` `run: pytest -q` | The two checks. A command that ends with an error makes its step red, and the steps after it do not run. |
 
 **2c.** Create an **empty public** repository named `ci-practice` at <https://github.com/new>. Do not add a README. Then:
 
@@ -351,6 +346,7 @@ Only these lines are new:
 | Line | Text | Meaning |
 |---|---|---|
 | 11 to 13 | `strategy:` `matrix:` `python-version: [...]` | Run the job once for each value in the list |
+| 18 to 20 | `uses: actions/setup-python@v6` | An action that installs the Python version you ask for. `with` gives it the setting. |
 | 17, 20 | `${{ matrix.python-version }}` | GitHub puts the value here before it runs the line. Ansible does the same with `{{ ... }}`. |
 
 **You should see** three jobs: `test (3.11)`, `test (3.12)` and `test (3.13)`, all green.
@@ -480,7 +476,7 @@ You know these ideas already. Only the language is new. The same colour means th
 | When it runs | `on: push`, `on: pull_request` |
 | Where it runs | `runs-on: ubuntu-latest` |
 | Get the code | `uses: actions/checkout@v5` |
-| Install Python | `uses: actions/setup-python@v6` |
+| Choose a Python version | `uses: actions/setup-python@v6` |
 | Run a command | `run: cmd` |
 | Many versions | `strategy.matrix` and `${{ matrix.NAME }}` |
 | Wait for another job | `needs:` |

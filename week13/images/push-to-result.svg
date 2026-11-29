@@ -28,21 +28,18 @@
 <rect x="585" y="75" width="290" height="270" fill="#fff" stroke="#78b83e" stroke-width="2"/>
 <rect x="585" y="75" width="290" height="36" fill="#78b83e" stroke="#78b83e" stroke-width="2"/>
 <text x="730.0" y="99" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Runner: a new, empty computer</text>
-<rect x="605" y="124" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
-<text x="617" y="146" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Get the code</text>
-<text x="846" y="146" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">actions/checkout</text>
-<rect x="605" y="166" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
-<text x="617" y="188" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Install Python</text>
-<text x="846" y="188" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">actions/setup-python</text>
-<rect x="605" y="208" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
-<text x="617" y="230" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Install tools</text>
-<text x="846" y="230" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">pip install pytest ruff</text>
-<rect x="605" y="250" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
-<text x="617" y="272" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Lint</text>
-<text x="846" y="272" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">ruff check .</text>
-<rect x="605" y="292" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
-<text x="617" y="314" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Test</text>
-<text x="846" y="314" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">pytest -q</text>
+<rect x="605" y="132" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
+<text x="617" y="154" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Get the code</text>
+<text x="846" y="154" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">actions/checkout</text>
+<rect x="605" y="184" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
+<text x="617" y="206" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Install tools</text>
+<text x="846" y="206" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">pip install pytest ruff</text>
+<rect x="605" y="236" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
+<text x="617" y="258" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Lint</text>
+<text x="846" y="258" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">ruff check .</text>
+<rect x="605" y="288" width="250" height="34" fill="#fff" stroke="#78b83e" stroke-width="1.5"/>
+<text x="617" y="310" font-size="13" font-weight="700" fill="#33475b" text-anchor="start">Test</text>
+<text x="846" y="310" font-size="10.5" font-weight="400" fill="#4a6178" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">pytest -q</text>
 <path d="M225 211 H301" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <path d="M505 262 H581" stroke="#33475b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <circle cx="263" cy="190" r="13" fill="#e8833a"/><text x="263" y="195" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
