@@ -1,11 +1,11 @@
 # Week 13 Lab: A CI Pipeline for Bytown Fleet Tools
 **NET2008 DevOps · Algonquin College**
 
-This lab is graded (3% of final grade). You write a small Python module with tests on **your own laptop**, then build a pipeline for it in **GitHub Actions** and in **Jenkins** (a container on your laptop). You break the build on purpose and fix it.
+This lab is graded (3% of final grade). You write a small Python module with tests on **your own laptop**, then build a pipeline for it in **GitHub Actions**. You break the build on purpose and fix it.
 
 **Rules**
 
-- Work in a real terminal: Terminal on macOS, your Linux terminal, or the **Ubuntu (WSL 2) app** on Windows. Docker must be running. You need Python 3, Git, and a GitHub account with an SSH key (see [Week 9 lecture: How to install Docker](../week09/W09_Lecture_Containers.md#how-to-install-docker)).
+- Work in a real terminal: Terminal on macOS, your Linux terminal, or the **Ubuntu (WSL 2) app** on Windows. You need Python 3, Git, and a GitHub account with an SSH key (Week 6).
 - Do the parts in order. Use the **exact** names and file names given here. The self-check and your instructor look for them.
 - Every command is one grey box. Run it, read the output, then go on. Do not copy-paste the whole lab at once.
 - If you get stuck, use the lecture and the "If something goes wrong" table at the end. Do not ask someone to type the commands for you.
@@ -221,101 +221,13 @@ git switch main && git merge break-it && git push  # Bring the branch (bug and r
 ```
 
 ---
-## Part 4. Jenkins (5 points)
-
-![Jenkins runs in one container on your laptop and clones your repository from GitHub](images/jenkins-container.svg)
-
-**If Jenkins is already installed from the lecture,** run `docker start jenkins` and go to the Jenkinsfile. Your user and plug-ins are still there.
-
-```bash
-docker run -d --name jenkins -p 8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk21  # Start Jenkins (as in the lecture). If the name exists, run docker start jenkins instead.
-```
-
-```bash
-docker exec -u root jenkins sh -c "apt-get update -qq && apt-get install -y -qq python3 python3-pytest"  # Install Python and pytest in the container. One minute.
-```
-
-```bash
-docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword  # The one-time password. Open http://localhost:8080 and finish the setup (suggested plug-ins, admin user).
-```
-
-![The five setup screens of Jenkins](images/jenkins-setup.svg)
-
-Create the Jenkinsfile. The stage names include your seed:
-
-```bash
-cat > Jenkinsfile <<EOF
-pipeline {
-    agent any
-    environment {
-        SEED = '$SEED'
-    }
-    stages {
-        stage('Show the commit') {
-            steps {
-                sh 'git log -1 --oneline'
-            }
-        }
-        stage('Test seed $SEED') {
-            steps {
-                sh 'python3 -m pytest -q'
-            }
-        }
-        stage('Check the port') {
-            steps {
-                sh 'python3 -c "import fleet; print(fleet.mgmt_port(3))"'
-            }
-        }
-    }
-    post {
-        always {
-            echo "Pipeline finished for seed \$SEED"
-        }
-    }
-}
-EOF
-```
-
-```bash
-git add Jenkinsfile && git commit -m "Add Jenkinsfile" && git push  # Push the Jenkinsfile to main.
-```
-
-In Jenkins, click **New Item** and create the job. Follow the figure, but use **`bytown-ci`** as the name and in the URL:
-
-![Create the Jenkins job click by click: name, Pipeline, OK, then Pipeline script from SCM, Git, Repository URL, branch, Jenkinsfile, Save](images/jenkins-job.svg)
-
-| Field | Value |
-|---|---|
-| Item name | `bytown-ci` |
-| Type | **Pipeline** |
-| Definition | **Pipeline script from SCM** |
-| SCM | **Git** |
-| Repository URL | `https://github.com/YOUR-USERNAME/bytown-ci.git` |
-| Branch Specifier | `*/main` |
-| Script Path | `Jenkinsfile` |
-
-Save and click **Build Now**. If the build is red, read **Console Output**, fix the problem, push, and click **Build Now** again. Save the log of your **green** build:
-
-```bash
-export BUILD=1  # The number of your green build. Replace 1 if your green build has another number.
-```
-
-```bash
-docker exec jenkins cat /var/jenkins_home/jobs/bytown-ci/builds/$BUILD/log > evidence/jenkins-console.txt  # Copy the console log of that build into your evidence folder.
-```
-
-```bash
-tail -3 evidence/jenkins-console.txt  # The last line must be "Finished: SUCCESS".
-```
-
----
-## Part 5. Answers (2 points)
+## Part 4. Answers (2 points)
 
 Answer in a file named `answers.txt`, one answer per line, in the form `Q1: your answer` (at least 20 characters each):
 
 1. Why does the job `package` have `needs: test`? What happens to `package` when one `test` job fails?
 2. What is the difference between Continuous Delivery and Continuous Deployment?
-3. Why does the Jenkinsfile use polling or a manual build instead of a webhook on your laptop?
+3. Jenkins does the same work as GitHub Actions. Give one important difference, and one reason why a company would choose Jenkins.
 
 ```bash
 cat > answers.txt <<'EOF'
@@ -338,12 +250,6 @@ python3 ~/net2008-devops/week13/W13_Lab_selfcheck.py --seed "$SEED"  # Check you
 
 Fix every `FAIL` line, then run it again. The self-check cannot see GitHub: your instructor opens your two Actions runs.
 
-## Clean up
-
-```bash
-docker stop jenkins  # Stop Jenkins. Your files stay. (docker rm -f jenkins and docker volume rm jenkins_home delete everything.)
-```
-
 ## Submit
 
 ```bash
@@ -354,15 +260,14 @@ git add -A && git commit -m "Week 13 lab: ci" && git push  # Save the last chang
 2. Open **Week 13 Lab Submission** on Brightspace and submit **only the URL** of the repository.
 3. Do not push after the deadline.
 
-## Marking (20 points = 3%)
+## Marking (15 points = 3%)
 
 | Part | What | Points |
 |---|---|---|
 | 1 | Module with your seed, five or more tests that pass, lint clean | 5 |
 | 2 | Workflow with triggers, matrix, lint, test, `needs`, image build; a green run on GitHub | 6 |
 | 3 | A red run, then a revert commit and a green run | 2 |
-| 4 | Jenkinsfile with stages, a successful build log | 5 |
-| 5 | `answers.txt` (read by your instructor) | 2 |
+| 4 | `answers.txt` (read by your instructor) | 2 |
 
 ## If something goes wrong
 
@@ -375,7 +280,3 @@ git add -A && git commit -m "Week 13 lab: ci" && git push  # Save the last chang
 | `${{ matrix... }}` shows as `{{ matrix... }}` in `ci.yml` | In the heredoc each `$` must be written `\$`. Copy the box again exactly. |
 | The `package` job is skipped | A `test` job failed. Open it and read the red step. |
 | Pull request stays yellow | Wait a minute. Checks need time to start. |
-| Jenkins: `python3: not found` | You skipped the `apt-get install` command. |
-| Jenkins: `Repository not found` | Use the `https://` address of your **public** repository. |
-| `log: No such file` | The job is not named `bytown-ci`, or that build number does not exist. Check both. |
-| `docker: Cannot connect to the Docker daemon` | Start Docker Desktop. |

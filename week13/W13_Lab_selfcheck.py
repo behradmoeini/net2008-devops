@@ -85,26 +85,14 @@ def main():
     check(3, "Git history has your break commit and a revert commit",
           "Break" in log and re.search(r"\bRevert\b", log) is not None, 1)
 
-    # ---- Part 4 (5 points)
-    jf = read("Jenkinsfile")
-    check(4, "Jenkinsfile is a declarative pipeline with an agent and a stages block",
-          "pipeline" in jf and "agent" in jf and "stages" in jf, 1)
-    check(4, f"Jenkinsfile sets SEED to '{seed}' and has the stage 'Test seed {seed}'",
-          re.search(rf"SEED\s*=\s*'{seed}'", jf) is not None and f"stage('Test seed {seed}')" in jf, 1)
-    check(4, "Jenkinsfile runs pytest and has a post block", "pytest" in jf and "post" in jf, 1)
-    jc = read("evidence/jenkins-console.txt")
-    check(4, "evidence/jenkins-console.txt ends with Finished: SUCCESS", "Finished: SUCCESS" in jc, 1)
-    check(4, f"The Jenkins log shows the port {expected_port} and a passed test run",
-          str(expected_port) in jc and re.search(r"\d+ passed", jc) is not None, 1)
-
-    # ---- Part 5 (2 points)
+    # ---- Part 4 (2 points)
     ans = {}
     for line in read("answers.txt").splitlines():
         m = re.match(r"^\s*Q([1-3])\s*:\s*(.*)$", line)
         if m:
             ans[int(m.group(1))] = m.group(2).strip()
     good = all(len(ans.get(i, "")) >= 20 and "replace this" not in ans[i] for i in (1, 2, 3))
-    check(5, "answers.txt has real answers for Q1 to Q3 (your instructor reads them)", good, 2)
+    check(4, "answers.txt has real answers for Q1 to Q3 (your instructor reads them)", good, 2)
 
     total = sum(p for *_, ok, p in results if ok)
     maxp = sum(p for *_, p in results)

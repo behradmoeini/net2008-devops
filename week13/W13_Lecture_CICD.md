@@ -1,6 +1,6 @@
 # Week 13 Lecture: CI/CD with GitHub Actions and Jenkins
 
-Follow this guide from top to bottom. You type every command in a real terminal **on your own laptop**: Terminal on macOS, your Linux terminal, or the **Ubuntu (WSL 2) app** on Windows. You need Git and a GitHub account with an SSH key (Week 6), Python 3, and Docker (see [How to install Docker](../week09/W09_Lecture_Containers.md#how-to-install-docker) in Week 9). GitHub Actions runs on GitHub's computers. Jenkins runs in one Docker container on your laptop (about 1 GB of memory).
+Follow this guide from top to bottom. You type every command in a real terminal **on your own laptop**: Terminal on macOS, your Linux terminal, or the **Ubuntu (WSL 2) app** on Windows. You need Git and a GitHub account with an SSH key (Week 6), and Python 3. GitHub Actions runs on GitHub's computers, so you do not need Docker on your laptop today.
 
 ## Setup
 
@@ -16,10 +16,6 @@ python3 --version  # Python 3 answers with a version.
 
 ```bash
 ssh -T git@github.com  # GitHub answers "Hi YOUR-USERNAME! You've successfully authenticated". If not, repeat the SSH key part of Week 6.
-```
-
-```bash
-docker ps  # Docker answers with a table (it can be empty). If it shows an error, start Docker Desktop. You need it only for Jenkins.
 ```
 
 On Ubuntu or WSL, install the virtual environment tool once. **Skip this on macOS:**
@@ -39,11 +35,7 @@ sudo apt update && sudo apt install -y python3-venv  # Ubuntu and WSL only.
 cd ~/ci-practice && source .venv/bin/activate  # Come back to the practice folder. (Only after Step 1.)
 ```
 
-| Topic | Steps | What you build |
-|---|---|---|
-| The big picture | | The words and the idea |
-| GitHub Actions | 1 to 5 | A pipeline that checks every push |
-| Jenkins | 6 to 9 | The same pipeline on your own server |
+The hands-on part is GitHub Actions (Steps 1 to 5). Jenkins is explained at the end, and you only read it: you install nothing.
 
 ---
 ## The big picture
@@ -82,18 +74,6 @@ A **pipeline** is the ordered list of stages that a change goes through.
 | **Runner** | The computer that runs a job of GitHub Actions |
 | **Trigger** | The event that starts the pipeline, for example a push |
 | **Artifact** | A file that a pipeline produces and keeps: a Docker image, a package, a report |
-
-### Two tools, one idea
-
-| | GitHub Actions | Jenkins |
-|---|---|---|
-| Where it runs | On GitHub's computers | On a server that you run (today: a container) |
-| Pipeline file | `.github/workflows/NAME.yml` | `Jenkinsfile` |
-| Language | YAML | Groovy (declarative form) |
-| Setup | None: add a file | Install it, add plug-ins, create jobs |
-| Typical use | Open source and cloud projects | Company servers and private networks |
-
-Both keep the pipeline **as code in the repository**: it is reviewed and versioned like the program.
 
 ---
 ## GitHub Actions
@@ -435,165 +415,77 @@ The runner is deleted after the job, and the image of Step 5 disappears with it.
 ---
 ## Jenkins
 
-Jenkins does the same work on a server that **you** run.
+**Goal:** know what Jenkins is, what it is good for, and how to read a Jenkinsfile. You do not install or run it.
 
-### Step 6. Start Jenkins
+### What is it?
 
-**Goal:** have Jenkins running at <http://localhost:8080>.
+**Jenkins** is a free, open-source program that runs pipelines, like GitHub Actions. The big difference: you install it on **your own server** and you look after it.
 
-![Your browser opens localhost:8080. The container named jenkins holds the Jenkins server, and Python with pytest that you install. Its data is in the volume jenkins_home, which survives docker stop and docker rm. Jenkins clones the repository ci-practice from GitHub and reads its Jenkinsfile](images/jenkins-container.svg)
+![Developers push code to a repository, on GitHub, GitLab or a private server. The Jenkins controller notices the change, reads the Jenkinsfile and decides what to run. Agents, for example a Linux, a Windows and a special hardware computer, do the work. The result goes back to the team. Everything except the repository is run by your company](images/jenkins-overview.svg)
 
-**6a.** Start the container:
+| Word | Meaning | In GitHub Actions |
+|---|---|---|
+| **Controller** | The Jenkins server. It has the web page, keeps the jobs and decides what runs where. | GitHub |
+| **Agent** | A computer that does the work | Runner |
+| **Job** | One pipeline in Jenkins, connected to a repository | Workflow |
+| **Plug-in** | An extra piece you install, for example for Git, Docker or Slack. Jenkins has more than a thousand. | Action |
+| **Jenkinsfile** | The pipeline, written in a file in your repository | `ci.yml` |
 
-```bash
-docker run -d --name jenkins -p 8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk21  # Start Jenkins. The volume keeps its settings.
-```
+### Old or new?
 
-**6b.** The container has no Python. Install it, because the pipeline runs your tests:
+Jenkins is the **older** tool, and it is still widely used.
 
-```bash
-docker exec -u root jenkins sh -c "apt-get update -qq && apt-get install -y -qq python3 python3-pytest"  # Takes about a minute.
-```
+| Year | What happened |
+|---|---|
+| 2004 | Kohsuke Kawaguchi starts it at Sun Microsystems. Its name is **Hudson**. |
+| 2011 | After a dispute with Oracle about the name, the project becomes **Jenkins**. |
+| 2016 | Jenkins 2 puts the pipeline in a file: the **Jenkinsfile**. Before that, people clicked it together on the web page. |
+| 2019 | GitHub opens **GitHub Actions** to everyone. |
 
-```bash
-docker exec jenkins python3 -m pytest --version  # pytest answers with a version.
-```
+### Which one, and when?
 
-**6c.** Wait about a minute, then print the one-time password and copy it:
+| | GitHub Actions | Jenkins |
+|---|---|---|
+| Who runs it | GitHub | You: install, update, back up, secure |
+| Where it runs | A new computer for every job | Your agents, which stay on |
+| Setup | Add one file | A server, plug-ins and jobs |
+| Pipeline file | `.github/workflows/NAME.yml`, in YAML | `Jenkinsfile`, in Groovy |
+| Works with | GitHub | Any Git server |
+| Cost | Free for public repositories, limits for private ones | The program is free. The server and your time are not. |
+| Choose it when | The code is on GitHub and you want to start now | The code must stay inside the company, you need special hardware, or the company already has years of Jenkins pipelines |
 
-```bash
-docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword  # If the file does not exist yet, wait and repeat.
-```
+### Read a Jenkinsfile
 
-**6d.** Open <http://localhost:8080> and go through the five screens:
-
-![Screen 1: paste the password and click Continue. Screen 2: click Install suggested plugins. Screen 3: wait two to five minutes. Screen 4: create the first admin user. Screen 5: keep the URL and click Save and Finish](images/jenkins-setup.svg)
-
-**You should see** the Jenkins dashboard with **Welcome to Jenkins!** Remember your user name and password.
-
-**If you do not:** check `docker ps`. If `jenkins` is not there, read `docker logs jenkins`. `port is already allocated` means another program uses 8080: stop it, run `docker rm jenkins`, and repeat 6a. `The container name "/jenkins" is already in use` means you have it already: run `docker start jenkins`.
-
-### Step 7. Write a Jenkinsfile
-
-**Goal:** describe the pipeline in a file called `Jenkinsfile`, in your repository.
-
-You know these ideas already. Only the language is new:
+You know these ideas already. Only the language is new. The same colour means the same idea:
 
 ![The Jenkinsfile and ci.yml side by side: agent any matches runs-on, triggers with pollSCM matches on push, and sh python3 -m pytest matches run pytest. Jenkins gets the code by itself](images/jenkinsfile-vs-actions.svg)
 
-```bash
-cd ~/ci-practice  # Go back to your project.
-```
-
-```bash
-cat > Jenkinsfile <<'EOF'
-pipeline {
-    agent any
-    triggers {
-        pollSCM('* * * * *')
-    }
-    stages {
-        stage('Show the commit') {
-            steps {
-                sh 'git log -1 --oneline'
-            }
-        }
-        stage('Test') {
-            steps {
-                sh 'python3 -m pytest -q'
-            }
-        }
-    }
-    post {
-        always {
-            echo 'Pipeline finished'
-        }
-    }
-}
-EOF
-```
-
 | Part | Meaning | In GitHub Actions |
 |---|---|---|
-| `pipeline { }` | The whole pipeline | the whole file |
-| `agent any` | Run on any available Jenkins computer | `runs-on` |
-| `triggers { pollSCM }` | Ask Git every minute: is there something new? | `on` |
-| `stages`, `stage` | The named parts, in order | `jobs`, `steps` |
-| `sh` | Run a shell command | `run` |
-| `post { always }` | Do this at the end, whatever the result | not used today |
+| `pipeline { }` | The whole pipeline. Braces show what is inside what, so the spaces do not matter. | The whole file |
+| `agent any` | Run on any free agent | `runs-on` |
+| `triggers { pollSCM('* * * * *') }` | Ask Git every minute: is there something new? | `on` |
+| `stages { }`, `stage('Test')` | The parts of the pipeline, in order | `jobs` and `steps` |
+| `steps { sh '...' }` | Run a shell command | `run` |
+| `post { always { } }` | Do this at the end, whatever the result | not used today |
 
-**Why polling?** GitHub can tell a server on the internet about a push (a **webhook**). It cannot reach your laptop, so Jenkins asks GitHub instead.
-
-```bash
-git add Jenkinsfile && git commit -m "Add Jenkinsfile" && git push  # Jenkins reads the file from GitHub, so it must be pushed.
-```
-
-**You should see** `Jenkinsfile` on the GitHub page of your repository.
-
-### Step 8. Create the job
-
-**Goal:** tell Jenkins where your repository is.
-
-On the Jenkins page click **New Item** and follow the numbers:
-
-![Numbers 1 to 3: type the name ci-practice, click Pipeline, click OK. Numbers 4 to 9, in the section Pipeline: Definition is Pipeline script from SCM, SCM is Git, Repository URL is the https address of your repository, Branch Specifier is */main, Script Path is Jenkinsfile, click Save](images/jenkins-job.svg)
-
-| Number | Field | Value |
-|---|---|---|
-| 1 | Item name | `ci-practice` |
-| 2, 3 | Type | **Pipeline**, then **OK** |
-| 4 | Definition | **Pipeline script from SCM** |
-| 5 | SCM | **Git** |
-| 6 | Repository URL | `https://github.com/YOUR-USERNAME/ci-practice.git` |
-| 7 | Branch Specifier | `*/main` |
-| 8 | Script Path | `Jenkinsfile` |
-| 9 | | **Save** |
-
-**You should see** the page of the job `ci-practice`.
-
-**If you do not:** a red message under the URL means that the address has a typo, or the repository is not public.
-
-### Step 9. Run it and read the result
-
-**Goal:** a green build, then a build that starts by itself.
-
-![Click Build Now, click the build number 1, click Console Output. The console shows the two stages, 2 passed, and the last line Finished: SUCCESS](images/jenkins-build.svg)
-
-**9a.** Click **Build Now**, then **#1**, then **Console Output**.
-
-**You should see** the two stages and `Finished: SUCCESS` as the last line.
-
-**9b.** Now change something and push. The first build has switched the polling on:
-
-```bash
-git commit --allow-empty -m "Wake up Jenkins" && git push  # A commit without changes is enough.
-```
-
-**You should see** build **#2** start by itself within about a minute.
-
-**9c.** Stop Jenkins when you are done. `docker start jenkins` brings it back with all its settings:
-
-```bash
-docker stop jenkins  # The volume keeps everything.
-```
-
-**If you do not:** `python3: not found` or `No module named pytest` means that you skipped 6b. `couldn't find any revision to build` means that the Branch Specifier is not `*/main`.
+**Why does it ask every minute?** GitHub can send a message to a server on the internet when you push (a **webhook**). A Jenkins server inside a company often cannot be reached from the internet, so it asks instead (**polling**).
 
 ---
 ## Cheat sheet
 
-| Task | GitHub Actions | Jenkins |
-|---|---|---|
-| Pipeline file | `.github/workflows/*.yml` | `Jenkinsfile` |
-| Where it runs | `runs-on: ubuntu-latest` | `agent any` |
-| When it runs | `on: push`, `on: pull_request` | `triggers`, or **Build Now** |
-| Get the code | `uses: actions/checkout@v5` | automatic |
-| Run a command | `run: cmd` | `sh 'cmd'` |
-| Parts of the pipeline | `jobs` and `steps` | `stage` and `steps` |
-| Order | `needs:` | the order of the stages |
-| Many versions | `strategy.matrix` | not shown here |
-| Always do this at the end | not shown here | `post { always { } }` |
-| Hide a secret | `${{ secrets.NAME }}` | Credentials |
+| Task | In `ci.yml` |
+|---|---|
+| Where the file is | `.github/workflows/NAME.yml` |
+| When it runs | `on: push`, `on: pull_request` |
+| Where it runs | `runs-on: ubuntu-latest` |
+| Get the code | `uses: actions/checkout@v5` |
+| Install Python | `uses: actions/setup-python@v6` |
+| Run a command | `run: cmd` |
+| Many versions | `strategy.matrix` and `${{ matrix.NAME }}` |
+| Wait for another job | `needs:` |
+| The ID of the commit | `${{ github.sha }}` |
+| Hide a secret | `${{ secrets.NAME }}` |
 
 ## If something goes wrong
 
@@ -606,9 +498,5 @@ docker stop jenkins  # The volume keeps everything.
 | One matrix job is red and the others are cancelled | Normal. GitHub stops the other copies when one fails. Read the red one. |
 | The `package` job does not start | A `test` job failed, or `needs:` has a typo. |
 | `Permission denied (publickey)` when you push | The SSH key is not set up (Week 6). |
-| The Jenkins page does not open | Wait one minute after `docker run`, then read `docker logs jenkins`. |
-| Jenkins: `Repository not found` | Use the `https://` address of a **public** repository. |
-| Jenkins: build #2 does not start | Run **Build Now** once first. The polling starts after the first build. |
-| `Cannot connect to the Docker daemon` | Start Docker Desktop. |
 
-**Next:** the Week 13 lab (graded) builds a pipeline with your own seed, in both tools.
+**Next:** the Week 13 lab (graded) builds a GitHub Actions pipeline with your own seed.
