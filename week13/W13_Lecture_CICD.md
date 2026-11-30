@@ -32,7 +32,7 @@ sudo apt update && sudo apt install -y python3-venv  # Ubuntu and WSL only.
 - All practice work happens in one folder, `~/ci-practice`. If you close the terminal, open a new one and run:
 
 ```bash
-cd ~/ci-practice && source .venv/bin/activate  # Come back to the practice folder. (Only after Step 1.)
+mkdir -p ~/ci-practice && cd ~/ci-practice && source .venv/bin/activate  # Come back to the practice folder. (Only after Step 1.)
 ```
 
 The hands-on part is GitHub Actions (Steps 1 to 5). Jenkins is explained at the end, and you only read it: you install nothing.
