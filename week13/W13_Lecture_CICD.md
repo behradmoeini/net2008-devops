@@ -28,7 +28,7 @@ sudo apt update && sudo apt install -y python3-venv  # Ubuntu and WSL only.
 
 - Every `bash` box is **one command** (or one file you create). The text after `#` says what it does. Copy the whole box, paste it, press Enter, then go to the next box.
 - Every step has the same shape: **Goal**, a figure, the commands, **You should see**, and **If you do not**. Do not go to the next step until you see what you should see.
-- Parts marked **REFERENCE** are not presented in class. Read them on your own.
+- Steps and subsections marked **REFERENCE** are not presented in class. The full detail stays here for you to read on your own.
 - All practice work happens in one folder, `~/ci-practice`. If you close the terminal, open a new one and run:
 
 ```bash
@@ -400,11 +400,15 @@ git add -A && git commit -m "Build an image after the tests" && git push  # Push
 
 **If you do not:** `package` is grey (skipped) when a test job failed. If it appears next to `test` and starts at the same time, `needs: test` is missing. If GitHub says `Invalid workflow file`, you ran 5b twice: repeat Step 4, then 5b once.
 
-### Secrets (REFERENCE)
+### Secrets
+
+> **REFERENCE** Not presented in class. Read it on your own.
 
 A pipeline often needs a password or a token. **Never write it in the workflow.** On GitHub, open **Settings > Secrets and variables > Actions** in your repository and add it there. A workflow reads it as `${{ secrets.NAME }}`, and GitHub hides it in the logs.
 
-### Keep an artifact (REFERENCE)
+### Keep an artifact
+
+> **REFERENCE** Not presented in class. Read it on your own.
 
 The runner is deleted after the job, and the image of Step 5 disappears with it. To keep a result, a real pipeline pushes the image to a registry such as Docker Hub, or saves a file with the action `actions/upload-artifact`.
 
