@@ -90,17 +90,17 @@ A **pipeline** is the ordered list of stages that a change goes through.
 mkdir -p ~/ci-practice && cd ~/ci-practice && git init -b main  # Create the folder and make it a Git repository.
 ```
 
-**1b.** The program. It calculates an average:
+**1b.** The program. It calculates an average, with two mistakes on purpose (an unused import, and nothing to handle an empty list):
 
 ```bash
 cat > calc.py <<'EOF'
 """A tiny module to test."""
 
+import os
+
 
 def average(numbers):
     """Return the average of a list of numbers. An empty list gives 0."""
-    if not numbers:
-        return 0
     return sum(numbers) / len(numbers)
 EOF
 ```
@@ -144,8 +144,13 @@ ruff check .  # Look for mistakes without running the code.
 **You should see**
 
 ```text
-All checks passed!
+F401 [*] `os` imported but unused
+ --> calc.py:3:8
+...
+Found 1 error.
 ```
+
+`ruff` caught the unused `import os` without running the program.
 
 **1f.** Run the tests:
 
@@ -156,6 +161,39 @@ pytest -q  # Run the tests.
 **You should see**
 
 ```text
+.F                                    [100%]
+...
+>       return sum(numbers) / len(numbers)
+E       ZeroDivisionError: division by zero
+...
+1 failed, 1 passed in 0.01s
+```
+
+The dot means the first test passed; `F` means the second test failed because `average([])` divided by zero.
+
+**1g.** Fix both mistakes in `calc.py` (remove `import os` and return `0` when `numbers` is empty), then run both checks again:
+
+```bash
+cat > calc.py <<'EOF'
+"""A tiny module to test."""
+
+
+def average(numbers):
+    """Return the average of a list of numbers. An empty list gives 0."""
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+EOF
+```
+
+```bash
+ruff check . && pytest -q  # Both checks must pass now.
+```
+
+**You should see**
+
+```text
+All checks passed!
 ..                                    [100%]
 2 passed in 0.00s
 ```
