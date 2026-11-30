@@ -302,9 +302,57 @@ git switch main  # Go back to main for the next step.
 
 ### Step 4. A matrix: many versions at once
 
-**Goal:** test on three Python versions without writing three jobs.
+**Goal:** find a bug that exists only on one Python version, then fix it.
 
-![The job test is written once with a matrix of 3.11, 3.12 and 3.13. GitHub runs three jobs at the same time, each on its own runner with its own Python version](images/matrix.svg)
+Your code works on your laptop. Does it work on the Python version of your users? A **matrix** runs the same job once for each version.
+
+![The job test is written once with a matrix of 3.11, 3.12 and 3.13. First try: 3.11 fails because it has no itertools.batched, 3.12 and 3.13 pass. After the fix: all three pass](images/matrix.svg)
+
+**4a.** On a new branch, add a function that splits a list into groups of two. It uses `batched`, which exists only **since Python 3.12**:
+
+```bash
+git switch -c versions  # A branch for this step, so main stays green.
+```
+
+```bash
+cat > calc.py <<'EOF'
+"""A tiny module to test."""
+
+from itertools import batched
+
+
+def average(numbers):
+    """Return the average of a list of numbers. An empty list gives 0."""
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+
+def pairs(numbers):
+    """Split a list into groups of two."""
+    return list(batched(numbers, 2))
+EOF
+```
+
+```bash
+cat > test_calc.py <<'EOF'
+from calc import average, pairs
+
+
+def test_average_of_three():
+    assert average([1, 2, 3]) == 2
+
+
+def test_average_of_empty_list():
+    assert average([]) == 0
+
+
+def test_pairs():
+    assert pairs([1, 2, 3, 4]) == [(1, 2), (3, 4)]
+EOF
+```
+
+**4b.** Add the matrix to the workflow:
 
 ```bash
 cat > .github/workflows/ci.yml <<'EOF'
@@ -319,6 +367,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
@@ -337,19 +386,60 @@ jobs:
 EOF
 ```
 
-```bash
-git commit -am "Test on three Python versions" && git push  # Push to main.
-```
-
 Only these lines are new:
 
 | Line | Text | Meaning |
 |---|---|---|
-| 11 to 13 | `strategy:` `matrix:` `python-version: [...]` | Run the job once for each value in the list |
-| 18 to 20 | `uses: actions/setup-python@v6` | An action that installs the Python version you ask for. `with` gives it the setting. |
-| 17, 20 | `${{ matrix.python-version }}` | GitHub puts the value here before it runs the line. Ansible does the same with `{{ ... }}`. |
+| 12 | `fail-fast: false` | If one version fails, let the others finish |
+| 13, 14 | `matrix:` `python-version: [...]` | Run the job once for each value in the list |
+| 19 to 21 | `uses: actions/setup-python@v6` | Install the Python version you ask for. `with` gives it the setting. |
+| 18, 21 | `${{ matrix.python-version }}` | GitHub puts the value here before it runs the line. Ansible does the same with `{{ ... }}`. |
 
-**You should see** three jobs: `test (3.11)`, `test (3.12)` and `test (3.13)`, all green.
+```bash
+git commit -am "Add pairs and test on three Python versions" && git push -u origin versions  # Push the branch.
+```
+
+Open a pull request from `versions` into `main`, as in Step 3.
+
+**You should see** `test (3.12)` and `test (3.13)` green, and `test (3.11)` **red**. Open it. The step **Test** says:
+
+```text
+ImportError: cannot import name 'batched' from 'itertools'
+```
+
+The same code, the same tests. Only the Python version is different. (On your laptop `pytest -q` passes or fails for the same reason: look at `python3 --version`.)
+
+**4c.** Fix it: do the same work without `batched`, so that it runs on every version:
+
+```bash
+cat > calc.py <<'EOF'
+"""A tiny module to test."""
+
+
+def average(numbers):
+    """Return the average of a list of numbers. An empty list gives 0."""
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+
+def pairs(numbers):
+    """Split a list into groups of two."""
+    return [tuple(numbers[i:i + 2]) for i in range(0, len(numbers), 2)]
+EOF
+```
+
+```bash
+git commit -am "Make pairs work on Python 3.11" && git push  # The pull request runs the checks again.
+```
+
+**You should see** all three jobs green.
+
+**4d.** Now it is safe to bring the branch into `main`:
+
+```bash
+git switch main && git merge versions && git push  # main gets the matrix and the fixed code.
+```
 
 ### Step 5. Build an image, but only after the tests
 
@@ -398,7 +488,7 @@ git add -A && git commit -m "Build an image after the tests" && git push  # Push
 
 **You should see** the three test jobs first, then `package`. The step **Run the image** prints `3.0`.
 
-**If you do not:** `package` is grey (skipped) when a test job failed. If it appears next to `test` and starts at the same time, `needs: test` is missing. If GitHub says `Invalid workflow file`, you ran 5b twice: repeat Step 4, then 5b once.
+**If you do not:** `package` is grey (skipped) when a test job failed. If it appears next to `test` and starts at the same time, `needs: test` is missing. If GitHub says `Invalid workflow file`, you ran 5b twice: repeat the box of 4b, then 5b once.
 
 ### Secrets
 
@@ -415,50 +505,27 @@ The runner is deleted after the job, and the image of Step 5 disappears with it.
 ---
 ## Jenkins
 
-**Goal:** know what Jenkins is, what it is good for, and how to read a Jenkinsfile. You do not install or run it.
-
-### What is it?
-
-**Jenkins** is a free, open-source program that runs pipelines, like GitHub Actions. The big difference: you install it on **your own server** and you look after it.
-
-![Developers push code to a repository, on GitHub, GitLab or a private server. The Jenkins controller notices the change, reads the Jenkinsfile and decides what to run. Agents, for example a Linux, a Windows and a special hardware computer, do the work. The result goes back to the team. Everything except the repository is run by your company](images/jenkins-overview.svg)
-
-| Word | Meaning | In GitHub Actions |
-|---|---|---|
-| **Controller** | The Jenkins server. It has the web page, keeps the jobs and decides what runs where. | GitHub |
-| **Agent** | A computer that does the work | Runner |
-| **Job** | One pipeline in Jenkins, connected to a repository | Workflow |
-| **Plug-in** | An extra piece you install, for example for Git, Docker or Slack. Jenkins has more than a thousand. | Action |
-| **Jenkinsfile** | The pipeline, written in a file in your repository | `ci.yml` |
-
-### Old or new?
-
-Jenkins is the **older** tool, and it is still widely used.
-
-| Year | What happened |
-|---|---|
-| 2004 | Kohsuke Kawaguchi starts it at Sun Microsystems. Its name is **Hudson**. |
-| 2011 | After a dispute with Oracle about the name, the project becomes **Jenkins**. |
-| 2016 | Jenkins 2 puts the pipeline in a file: the **Jenkinsfile**. Before that, people clicked it together on the web page. |
-| 2019 | GitHub opens **GitHub Actions** to everyone. |
+**Jenkins** is a free, open-source program that runs pipelines, like GitHub Actions. The big difference: you install it on **your own server** and you look after it. You do not install it today.
 
 ### Which one, and when?
 
 | | GitHub Actions | Jenkins |
 |---|---|---|
 | Who runs it | GitHub | You: install, update, back up, secure |
-| Where it runs | A new computer for every job | Your agents, which stay on |
 | Setup | Add one file | A server, plug-ins and jobs |
 | Pipeline file | `.github/workflows/NAME.yml`, in YAML | `Jenkinsfile`, in Groovy |
 | Works with | GitHub | Any Git server |
-| Cost | Free for public repositories, limits for private ones | The program is free. The server and your time are not. |
-| Choose it when | The code is on GitHub and you want to start now | The code must stay inside the company, you need special hardware, or the company already has years of Jenkins pipelines |
+| Choose it when | The code is on GitHub and you want to start now | The code must stay inside the company, you need special hardware, or the company already uses Jenkins |
 
 ### Read a Jenkinsfile
 
-You know these ideas already. Only the language is new. The same colour means the same idea:
+It is the same pipeline in another language. The same colour means the same idea:
 
 ![The Jenkinsfile and ci.yml side by side: agent any matches runs-on, triggers with pollSCM matches on push, and sh python3 -m pytest matches run pytest. Jenkins gets the code by itself](images/jenkinsfile-vs-actions.svg)
+
+### The Jenkinsfile, part by part
+
+> **REFERENCE** Not presented in class. Read it on your own.
 
 | Part | Meaning | In GitHub Actions |
 |---|---|---|
@@ -471,32 +538,18 @@ You know these ideas already. Only the language is new. The same colour means th
 
 **Why does it ask every minute?** GitHub can send a message to a server on the internet when you push (a **webhook**). A Jenkins server inside a company often cannot be reached from the internet, so it asks instead (**polling**).
 
+### How Jenkins works
+
+> **REFERENCE** Not presented in class. Read it on your own.
+
+![Developers push code to a repository, on GitHub, GitLab or a private server. The Jenkins controller notices the change, reads the Jenkinsfile and decides what to run. Agents, for example a Linux, a Windows and a special hardware computer, do the work. The result goes back to the team. Everything except the repository is run by your company](images/jenkins-overview.svg)
+
+| Word | Meaning | In GitHub Actions |
+|---|---|---|
+| **Controller** | The Jenkins server. It has the web page, keeps the jobs and decides what runs where. | GitHub |
+| **Agent** | A computer that does the work | Runner |
+| **Job** | One pipeline in Jenkins, connected to a repository | Workflow |
+| **Plug-in** | An extra piece you install, for example for Git, Docker or Slack | Action |
+
 ---
-## Cheat sheet
-
-| Task | In `ci.yml` |
-|---|---|
-| Where the file is | `.github/workflows/NAME.yml` |
-| When it runs | `on: push`, `on: pull_request` |
-| Where it runs | `runs-on: ubuntu-latest` |
-| Get the code | `uses: actions/checkout@v5` |
-| Choose a Python version | `uses: actions/setup-python@v6` |
-| Run a command | `run: cmd` |
-| Many versions | `strategy.matrix` and `${{ matrix.NAME }}` |
-| Wait for another job | `needs:` |
-| The ID of the commit | `${{ github.sha }}` |
-| Hide a secret | `${{ secrets.NAME }}` |
-
-## If something goes wrong
-
-| Message or symptom | Cause and fix |
-|---|---|
-| The workflow does not appear in the Actions tab | The file is not in `.github/workflows/` (check the spelling), or it is not pushed. |
-| `Invalid workflow file` | A YAML error: wrong spaces or a tab. The page shows the line. |
-| Nothing runs after you push a branch | Normal. The triggers are a push to `main` and a pull request. Open the pull request. |
-| The test passes on your laptop and fails on GitHub | Another Python version, or a file that you did not commit. Check `git status`. |
-| One matrix job is red and the others are cancelled | Normal. GitHub stops the other copies when one fails. Read the red one. |
-| The `package` job does not start | A `test` job failed, or `needs:` has a typo. |
-| `Permission denied (publickey)` when you push | The SSH key is not set up (Week 6). |
-
 **Next:** the Week 13 lab (graded) builds a GitHub Actions pipeline with your own seed.
