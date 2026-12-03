@@ -315,4 +315,4 @@ Your instructor shows both in class. Compare them with what you did:
 - Run one heavy stack at a time on a laptop, and `docker compose down` between them.
 - Good alerts need a human to act. Everything else is noise.
 
-**Next:** the Week 14 lab (graded) uses your own seed for both stacks. PA4 is due at the end of Week 14, and you demo it in Week 15.
+**Next:** the Week 14 lab (graded) uses your own seed for both stacks. PA4 is due at the end of Week 14. It is submission only: there is no demo.

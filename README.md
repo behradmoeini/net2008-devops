@@ -20,7 +20,7 @@ Course material for NET2008 DevOps (Algonquin College). You have the option to w
 | 12 | IaC Cont.: Ansible | [Lecture](week12/W12_Lecture_Ansible.md), [Lab](week12/W12_Lab_Ansible.md), [Practical Assessment 3 brief](week12/pa3/PA3_Project_Brief.pdf), [sample log](week12/pa3/PA3_sample.log), [expected JSON](week12/pa3/PA3_expected_summary.json), [expected XML](week12/pa3/PA3_expected_summary.xml) | Lab: Ansible (2%), [Practical Assessment 3: Containerized Infrastructure Pipeline](week12/pa3/PA3_Project_Brief.pdf) (5%) |
 | 13 | CI/CD | | Lab: GitHub Actions (3%) |
 | 14 | Monitoring and Exam Review | [Practical Assessment 4 brief](week14/pa4/PA4_Project_Brief.pdf) | Lab: Nagios, Splunk, Zabbix and ELK (3%), [Practical Assessment 4: Pipeline Incident Audit](week14/pa4/PA4_Project_Brief.pdf) (5%) |
-| 15 | Final | | Practical Assessment 4 demo |
+| 15 | Final | | |
 
 Course information and the full curriculum are in [course-info](course-info/).
 
