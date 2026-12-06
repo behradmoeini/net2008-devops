@@ -226,7 +226,7 @@ A check is a small program. Nagios runs it and uses its **exit code** as the sta
 
 | Before | You do | After about 90 seconds |
 |---|---|---|
-| The page answers. HTTP is **OK** (green). | `docker stop practice-target` | No answer. HTTP is **CRITICAL** or **UNKNOWN** (red). This is the alert. |
+| The page answers. HTTP is **OK** (green). | `docker stop practice-target` | No answer. HTTP is **CRITICAL** (red) or **UNKNOWN** (orange), and the host is **DOWN**. This is the alert. |
 
 Nagios keeps running while the target is down: the monitor must never stop with the thing it watches. When you start the target again, the state goes back to OK.
 
@@ -234,7 +234,9 @@ Nagios keeps running while the target is down: the monitor must never stop with 
 docker stop practice-target  # Stop the web server. Nagios keeps watching.
 ```
 
-Wait about 90 seconds and refresh the page. HTTP is now red (**CRITICAL** or **UNKNOWN**). This is the alert.
+Wait about 90 seconds and refresh the page. HTTP is now **CRITICAL** (red) or **UNKNOWN** (orange), and the host `practice-web` is **DOWN**. This is the alert.
+
+Why UNKNOWN? When a container stops, Docker also removes its name from the network. Nagios cannot even find `practice-target`, so the check says `Invalid hostname/address - practice-target` and cannot decide: that is **UNKNOWN** (exit code 3). Both states mean: something is wrong, act now.
 
 ```bash
 docker compose down  # Remove the Nagios stack.

@@ -12,7 +12,6 @@ import argparse
 import json
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 VALID_STATUSES = {200, 301, 404, 500}
@@ -44,7 +43,7 @@ def main():
         except ValueError:
             return None
 
-    nagios_port, es_port, kibana_port = 8600 + seed, 8650 + seed, 8700 + seed
+    nagios_port, es_port = 8600 + seed, 8650 + seed
     n_events = 60 + seed
     host = f"bytown-web-{seed}"
 
@@ -79,17 +78,16 @@ def main():
     check(1, "evidence/nagios-ok.json shows HTTP and Seed file with state 2 (OK)",
           ok_states.get("HTTP") == 2 and ok_states.get("Seed file") == 2, 2)
     crit_states = service_states("evidence/nagios-critical.json")
-    check(1, "evidence/nagios-critical.json shows HTTP and Seed file with state 16 (CRITICAL)",
-          crit_states.get("HTTP") == 16 and crit_states.get("Seed file") == 16, 2)
+    check(1, "evidence/nagios-critical.json shows HTTP and Seed file with state 16 (CRITICAL) or 8 (UNKNOWN)",
+          crit_states.get("HTTP") in (8, 16) and crit_states.get("Seed file") in (8, 16), 2)
 
     # ---- Part 2 (8 points)
     es_env = read("elk/.env")
     es_compose = read("elk/compose.yaml")
-    check(2, f"elk/.env has SEED={seed}, ES_PORT={es_port}, KIBANA_PORT={kibana_port}, and compose.yaml has es and kibana",
+    check(2, f"elk/.env has SEED={seed} and ES_PORT={es_port}, and compose.yaml has the es container",
           re.search(rf"^SEED={seed}$", es_env, re.M) is not None
           and re.search(rf"^ES_PORT={es_port}$", es_env, re.M) is not None
-          and re.search(rf"^KIBANA_PORT={kibana_port}$", es_env, re.M) is not None
-          and "elasticsearch" in es_compose and "kibana" in es_compose and "bytown-es-${SEED}" in es_compose, 2)
+          and "elasticsearch" in es_compose and "bytown-es-${SEED}" in es_compose, 2)
 
     # The events you generated
     lines = [ln for ln in read("elk/events.ndjson").splitlines() if ln.strip()]
@@ -104,7 +102,6 @@ def main():
                 docs.append(doc)
         except (ValueError, AttributeError):
             shape_ok = False
-    by_status = Counter(d.get("status") for d in docs)
     n_errors = sum(1 for d in docs if isinstance(d.get("status"), int) and d["status"] >= 500)
 
     bulk = load_json("evidence/es-bulk.json")
@@ -112,19 +109,11 @@ def main():
     count = load_json("evidence/es-count.json")
     count_ok = isinstance(count, dict) and count.get("count") == n_events
     check(2, f"events.ndjson has {n_events} events for your seed; es-bulk.json shows no errors; es-count.json shows {n_events}",
-          shape_ok and bulk_ok and count_ok, 2)
-
-    agg = load_json("evidence/es-status.json")
-    got = {}
-    try:
-        got = {int(b["key"]): int(b["doc_count"]) for b in agg["aggregations"]["by_status"]["buckets"]}
-    except (TypeError, KeyError, ValueError):
-        got = {}
-    check(2, "evidence/es-status.json has the right number of events for each status code", shape_ok and got == dict(by_status), 2)
+          shape_ok and bulk_ok and count_ok, 3)
 
     err = load_json("evidence/es-errors.json")
     check(2, f"evidence/es-errors.json counts the server errors correctly ({n_errors} for your data)",
-          shape_ok and isinstance(err, dict) and err.get("count") == n_errors and n_errors > 0, 2)
+          shape_ok and isinstance(err, dict) and err.get("count") == n_errors and n_errors > 0, 3)
 
     # ---- Part 3 (4 points)
     ans = {}
@@ -132,8 +121,8 @@ def main():
         m = re.match(r"^\s*Q([1-4])\s*:\s*(.*)$", line)
         if m:
             ans[int(m.group(1))] = m.group(2).strip()
-    good = all(len(ans.get(i, "")) >= 20 and "replace this" not in ans[i] for i in (1, 2, 3, 4))
-    check(3, "answers.txt has real answers for Q1 to Q4 (your instructor reads them)", good, 4)
+    good = all(len(ans.get(i, "")) >= 20 and "replace this" not in ans[i] for i in (1, 2))
+    check(3, "answers.txt has real answers for Q1 and Q2 (your instructor reads them)", good, 4)
 
     total = sum(p for *_, ok, p in results if ok)
     maxp = sum(p for *_, p in results)

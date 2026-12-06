@@ -22,7 +22,7 @@ export SEED=17  # Remember your seed in a shell variable. Replace 17 with your o
 ```
 
 ```bash
-echo "Nagios port $((8600 + SEED)), Elasticsearch port $((8650 + SEED)), Kibana port $((8700 + SEED))"  # Your three ports. Write them down.
+echo "Nagios port $((8600 + SEED)), Elasticsearch port $((8650 + SEED))"  # Your two ports. Write them down.
 ```
 
 ```bash
@@ -116,8 +116,10 @@ docker stop bytown-target-$SEED  # Stop the web server. Nagios is still running.
 ```
 
 ```bash
-sleep 120 && curl -s -u nagiosadmin:nagios "http://localhost:$((8600 + SEED))/nagios/cgi-bin/statusjson.cgi?query=servicelist&hostname=bytown-web-$SEED" | tee ../evidence/nagios-critical.json  # Wait two minutes, then read the state. Both services must be 16 (CRITICAL). The output is saved.
+sleep 120 && curl -s -u nagiosadmin:nagios "http://localhost:$((8600 + SEED))/nagios/cgi-bin/statusjson.cgi?query=servicelist&hostname=bytown-web-$SEED" | tee ../evidence/nagios-critical.json  # Wait two minutes, then read the state. Both services must be 16 (CRITICAL) or 8 (UNKNOWN). The output is saved.
 ```
+
+You may see **8 (UNKNOWN)** instead of 16. When a container stops, Docker removes its name from the network, so Nagios cannot even find the target and cannot decide. Both values are correct: something is wrong.
 
 Open `http://localhost:<your Nagios port>/nagios` in the browser (user `nagiosadmin`, password `nagios`) and look at **Services**. This is the alert page.
 
@@ -137,7 +139,7 @@ sudo sysctl -w vm.max_map_count=262144  # Linux and WSL only. Elasticsearch need
 **2a. The stack.**
 
 ```bash
-cd ~/bytown-monitor/elk && printf 'SEED=%s\nES_PORT=%s\nKIBANA_PORT=%s\n' "$SEED" "$((8650 + SEED))" "$((8700 + SEED))" > .env  # Your ports and seed for Compose.
+cd ~/bytown-monitor/elk && printf 'SEED=%s\nES_PORT=%s\n' "$SEED" "$((8650 + SEED))" > .env  # Your port and seed for Compose.
 ```
 
 ```bash
@@ -153,20 +155,11 @@ services:
     ports:
       - "${ES_PORT}:9200"
     mem_limit: 1g
-  kibana:
-    image: docker.elastic.co/kibana/kibana:8.15.3
-    container_name: bytown-kibana-${SEED}
-    environment:
-      - ELASTICSEARCH_HOSTS=http://es:9200
-    ports:
-      - "${KIBANA_PORT}:5601"
-    depends_on:
-      - es
 EOF
 ```
 
 ```bash
-docker compose up -d  # Start Elasticsearch and Kibana. The first start downloads about 1.5 GB.
+docker compose up -d  # Start Elasticsearch. The first start downloads the image and can take a few minutes.
 ```
 
 ```bash
@@ -207,14 +200,8 @@ curl -s "localhost:$((8650 + SEED))/bytown-events/_count" | tee ../evidence/es-c
 ```
 
 ```bash
-curl -s -H 'Content-Type: application/json' "localhost:$((8650 + SEED))/bytown-events/_search?size=0" -d '{"aggs":{"by_status":{"terms":{"field":"status"}}}}' > ../evidence/es-status.json  # Count the events for each status code. The answer is saved.
-```
-
-```bash
 curl -s -H 'Content-Type: application/json' "localhost:$((8650 + SEED))/bytown-events/_count" -d '{"query":{"range":{"status":{"gte":500}}}}' | tee ../evidence/es-errors.json  # Count the server errors (status 500 or more).
 ```
-
-Open Kibana at `http://localhost:<your Kibana port>`. Create a data view named `bytown-events` with index pattern `bytown-events` and **no time field**, then open **Discover**. Click the field `status` and note which value is most common.
 
 ```bash
 docker compose down && cd ~/bytown-monitor  # Remove the ELK stack and go back to the lab folder.
@@ -226,16 +213,12 @@ docker compose down && cd ~/bytown-monitor  # Remove the ELK stack and go back t
 Answer in a file named `answers.txt`, one answer per line, in the form `Q1: your answer` (at least 20 characters each):
 
 1. Nagios used `max_check_attempts 1`. Why is this fine for this lab and a bad idea in production?
-2. In `nagios-critical.json` both services were CRITICAL, but only one thing was broken. What was it, and what does this tell you about alerts that depend on each other?
-3. What is the difference between an active check (Nagios) and log shipping (Elasticsearch)? Give one problem each is good at finding.
-4. Name one real-life situation where you would choose Zabbix or Splunk over what you used in this lab, and say why.
+2. In `nagios-critical.json` both services failed, but only one thing was broken. What was it, and what does this tell you about alerts that depend on each other?
 
 ```bash
 cat > answers.txt <<'EOF'
 Q1: replace this with your answer
 Q2: replace this with your answer
-Q3: replace this with your answer
-Q4: replace this with your answer
 EOF
 ```
 
@@ -280,9 +263,9 @@ git push -u origin main  # Upload to GitHub.
 
 | Part | What | Points |
 |---|---|---|
-| 1 | Compose file and configuration with your seed (4), a saved OK state (2), a saved CRITICAL state (2) | 8 |
-| 2 | Compose file with your ports (2), all events loaded (2), correct status counts (2), correct error count (2) | 8 |
-| 3 | `answers.txt` (read by your instructor) | 4 |
+| 1 | Compose file and configuration with your seed (4), a saved OK state (2), a saved CRITICAL or UNKNOWN state (2) | 8 |
+| 2 | Compose file with your port (2), all events loaded (3), correct error count (3) | 8 |
+| 3 | `answers.txt`, two answers (read by your instructor) | 4 |
 
 ## If something goes wrong
 
@@ -292,6 +275,7 @@ git push -u origin main  # Upload to GitHub.
 | `variable is not set` warning from Compose | The `.env` file is missing or you are not in the stack's folder. |
 | Nagios answers `{"result": ... "failed"` or a 401 error | Wait a minute; user is `nagiosadmin`, password `nagios`. |
 | Services stay `1` (pending) | Wait two more minutes. The first checks are spread out. |
+| Services are `8` after you stop the target | Correct: that is UNKNOWN. Nagios cannot find the stopped container. Keep the file. |
 | Services are `16` while the target runs | `docker exec bytown-nagios-$SEED /opt/nagios/libexec/check_http -I bytown-target-$SEED -u /seed.txt -s seed=$SEED` shows the real reason. |
 | Elasticsearch container exits at once | Linux or WSL: run the `sysctl` command. Windows with Docker Desktop: in PowerShell run `wsl -d docker-desktop sysctl -w vm.max_map_count=262144`. |
 | The `until` loop never ends | `docker logs bytown-es-$SEED` shows the error. Low memory is the usual cause: close other programs and apps. |
