@@ -157,6 +157,7 @@ Nagios watches services with **active checks**. You start a web server and Nagio
 | `practice-target` | The web server (nginx) that we watch |
 | `practice-nagios` | The monitor. It runs the check `check_http` every minute |
 | `conf.d/practice.cfg` | Tells Nagios what to watch: a **host** (the machine) and a **service** (the check on it) |
+| `empty.cfg` | Removes the example checks of the image (`localhost`), so the page shows only `practice-web` |
 | `localhost:8680/nagios` | The Nagios page in your browser |
 
 Nagios reaches the target by its container name, `practice-target`, because both containers are on the same Compose network.
@@ -178,7 +179,12 @@ services:
       - "8680:80"
     volumes:
       - ./conf.d:/opt/nagios/etc/conf.d:ro
+      - ./empty.cfg:/opt/nagios/etc/objects/localhost.cfg:ro
 EOF
+```
+
+```bash
+touch empty.cfg  # An empty file. It replaces the example checks that come with the image, so Nagios watches only practice-web.
 ```
 
 ```bash
@@ -205,7 +211,7 @@ EOF
 docker compose up -d  # Start the web server and Nagios.
 ```
 
-Wait about 90 seconds. Open <http://localhost:8680/nagios> (user `nagiosadmin`, password `nagios`) and click **Services**: HTTP is green, **OK**.
+Wait about 90 seconds. Open <http://localhost:8680/nagios> (user `nagiosadmin`, password `nagios`) and click **Services**. There is one row, `practice-web` HTTP. First it is grey, **PENDING**: the first check has not run yet. Refresh after a minute: it is green, **OK**.
 
 #### What the colours mean: the four Nagios states
 
