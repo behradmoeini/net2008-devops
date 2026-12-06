@@ -1,13 +1,71 @@
 # Week 14 Lecture: Monitoring with Nagios and ELK
 **NET2008 DevOps · Algonquin College**
 
-Run the commands on your own laptop. You need Docker with Compose (Week 9). Run **one stack at a time**.
+Follow this guide from top to bottom. You type every command in a real terminal **on your own laptop**: Terminal on macOS, your Linux terminal, or the **Ubuntu (WSL 2) app** on Windows. You need Docker with Compose (see [How to install Docker](../week09/W09_Lecture_Containers.md#how-to-install-docker) in Week 9).
 
 This lecture has three parts:
 
 1. **The big picture:** the ideas and words of monitoring.
 2. **Nagios:** Step 1 and Step 2, watch a web server and make it fail.
 3. **ELK:** Step 3 and Step 4, store log events and count the errors.
+
+## Setup
+
+Docker must be **running** before you start. Elasticsearch (Step 3) also needs one system setting on Windows and Linux. Open the block for your system:
+
+<details open>
+<summary>Windows: Docker Desktop with the Ubuntu (WSL 2) app</summary>
+
+Start **Docker Desktop** from the Start menu and wait until it says it is running. Then, in **PowerShell** (not Ubuntu), run this once for Elasticsearch:
+
+```powershell
+wsl -d docker-desktop sysctl -w vm.max_map_count=262144  # Elasticsearch needs this setting. Run it again after a restart.
+```
+
+Type every other command of this guide in the **Ubuntu (WSL 2) app**.
+
+</details>
+
+<details>
+<summary>macOS</summary>
+
+Start Docker Desktop and wait until the whale icon in the menu bar stops moving. You do **not** need the `sysctl` setting on macOS.
+
+```bash
+open -a Docker  # Start Docker Desktop.
+```
+
+</details>
+
+<details>
+<summary>Ubuntu / Debian Linux</summary>
+
+```bash
+sudo systemctl start docker  # Start Docker if it is not running.
+```
+
+```bash
+sudo sysctl -w vm.max_map_count=262144  # Elasticsearch needs this setting. Run it again after a restart.
+```
+
+</details>
+
+Then, on every system (Windows, macOS and Linux):
+
+```bash
+docker ps  # Docker must answer with a table (it can be empty). If it says "Cannot connect to the Docker daemon", Docker is not running: start it and wait.
+```
+
+```bash
+docker compose version  # Compose must answer with a version number.
+```
+
+## How to follow this guide
+
+- Every grey box is **one command** (or one file you create). The text after `#` says what it does. Copy the whole box, paste it, press Enter, then go to the next box.
+- All practice work happens in one folder, `~/monitor-practice`.
+- Run **one stack at a time**. Remove the Nagios stack (`docker compose down`) before you start Elasticsearch.
+- If you close the terminal, open a new one and `cd` back to the folder of the step you are on.
 
 ---
 ## The big picture
@@ -189,7 +247,7 @@ ELK stores **log events** and lets you search and count them. Today you use only
 
 ### Step 3. Store log events
 
-On **Linux and WSL**, run this once first: `sudo sysctl -w vm.max_map_count=262144`
+On **Windows and Linux**, first run the `vm.max_map_count` command from [Setup](#setup). Without it Elasticsearch stops after a few seconds.
 
 ```bash
 mkdir -p ~/monitor-practice/elk && cd ~/monitor-practice/elk  # A new folder.
