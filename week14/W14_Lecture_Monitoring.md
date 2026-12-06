@@ -7,7 +7,7 @@ This lecture has three parts:
 
 1. **The big picture:** the ideas and words of monitoring.
 2. **Nagios:** Step 1 and Step 2, watch a web server and make it fail.
-3. **ELK:** Step 3 and Step 4, store log events and count the errors.
+3. **ELK:** Step 3 to Step 5, store log events, count the errors, and see them in Kibana.
 
 ## Setup
 
@@ -245,7 +245,7 @@ docker compose down  # Remove the Nagios stack.
 ---
 ## ELK
 
-ELK stores **log events** and lets you search and count them. Today you use only Elasticsearch, the store.
+ELK stores **log events** and lets you search and count them. Today you start **Elasticsearch** (the store) and **Kibana** (the web page that shows it).
 
 ### Step 3. Store log events
 
@@ -267,11 +267,27 @@ services:
       - ES_JAVA_OPTS=-Xms512m -Xmx512m
     ports:
       - "8690:9200"
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.15.3
+    container_name: practice-kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://es:9200
+    ports:
+      - "8691:5601"
+    depends_on:
+      - es
 EOF
 ```
 
+| Container | Role | Address |
+|---|---|---|
+| `practice-es` | **Elasticsearch**: stores the events and counts them | `localhost:8690` |
+| `practice-kibana` | **Kibana**: a web page that reads from Elasticsearch and shows the events | <http://localhost:8691> |
+
+Kibana reaches Elasticsearch by its service name, `es`, on the Compose network.
+
 ```bash
-docker compose up -d  # Start Elasticsearch. Wait about a minute.
+docker compose up -d  # Start Elasticsearch and Kibana. Wait about a minute. The first start downloads the images.
 ```
 
 ```bash
@@ -323,18 +339,34 @@ curl -s "localhost:8690/practice-events/_count"  # How many events? 4.
 curl -s -H 'Content-Type: application/json' "localhost:8690/practice-events/_count" -d '{"query":{"range":{"status":{"gte":500}}}}'  # How many server errors (status 500 or more)? 1. This is the Errors signal.
 ```
 
+### Step 5. See the events in Kibana
+
+![Kibana Discover page. The search bar has the query status >= 500. The result says Documents (1), and the table shows one event: path /login, status 500. On the left, the field status shows the top values 200 (50 percent), 404 (25 percent) and 500 (25 percent). Kibana sends the same _count and range query to Elasticsearch for you](images/kibana-discover.svg)
+
+| You do in Kibana | Kibana asks Elasticsearch | You see |
+|---|---|---|
+| Open **Discover** | all documents in `practice-events` | **Documents (4)** |
+| Type `status >= 500` in the search bar | the same `range` query, `gte` 500 | **Documents (1)**: the Errors signal |
+| Click the field `status` on the left | how many events have each value | 200: 50%, 404: 25%, 500: 25% |
+
+Kibana does not store anything. It only sends queries to Elasticsearch and draws the answers. You did the same with `curl` in Step 4.
+
+1. Wait until <http://localhost:8691> shows the Kibana home page (up to two minutes the first time).
+2. Close the pop-up messages (**Dismiss**). Open the menu (☰), click **Discover**, then **Create data view**.
+3. Name: `practice-events`. Index pattern: `practice-events`. Leave **Timestamp field** empty (our events have no time). Click **Save data view to Kibana**.
+4. You see **Documents (4)**. In the search bar type `status >= 500` and press Enter: **Documents (1)**.
+5. Clear the search. On the left, under **Available fields**, click `status`: **Top values** shows each status code and its share.
+
 ```bash
 docker compose down  # Remove the stack.
 ```
-
-In a company, **Kibana** shows the same events as searches and charts in the browser. You do not start it today.
 
 ---
 ## Summary
 
 - Monitoring has three parts: **metrics**, **logs** and **alerts**. Watch the four golden signals: latency, traffic, errors, saturation.
 - **Nagios** makes active checks (pull) and gives a state: OK, WARNING, CRITICAL, UNKNOWN.
-- **ELK** receives log events (push). Elasticsearch stores and counts (`_count`), Kibana shows.
+- **ELK** receives log events (push). Elasticsearch stores and counts (`_count`), Kibana shows the same data in the browser (Discover, `status >= 500`).
 - An **SLI** is the measured number, an **SLO** is the target. A good alert fires only when a person must act.
 
 **Next:** the Week 14 lab (graded) uses your own seed for both stacks. PA4 is due at the end of Week 14. It is submission only: there is no demo.

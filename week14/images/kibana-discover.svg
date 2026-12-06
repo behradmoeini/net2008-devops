@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker></defs>
+<rect x="1" y="1" width="898" height="428" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450" y="40" font-size="23" fill="#33475b">Step 5: the same question in Kibana Discover</text>
+<!-- browser window -->
+<rect x="30" y="62" width="620" height="300" rx="8" fill="#ffffff" stroke="#4a6178" stroke-width="2"/>
+<rect x="30" y="62" width="620" height="34" rx="8" fill="#e8eef3" stroke="#4a6178" stroke-width="2"/>
+<rect x="31" y="84" width="618" height="12" fill="#e8eef3"/>
+<circle cx="52" cy="79" r="5" fill="#d0493a"/><circle cx="68" cy="79" r="5" fill="#f2c14e"/><circle cx="84" cy="79" r="5" fill="#78b83e"/>
+<rect x="104" y="69" width="300" height="20" rx="4" fill="#ffffff" stroke="#d3e3ee"/>
+<text x="114" y="84" font-size="12" fill="#4a6178" text-anchor="start" font-weight="400" font-family="Menlo, Consolas, monospace">localhost:8691/app/discover</text>
+<!-- search bar -->
+<rect x="200" y="110" width="430" height="34" rx="4" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
+<text x="214" y="132" font-size="15" fill="#33475b" text-anchor="start" font-family="Menlo, Consolas, monospace">status &gt;= 500</text>
+<text x="620" y="132" font-size="12" fill="#e8833a" text-anchor="end">1. type, press Enter</text>
+<!-- sidebar -->
+<rect x="44" y="110" width="140" height="238" rx="4" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="56" y="132" font-size="12" fill="#4a6178" text-anchor="start">Fields</text>
+<rect x="52" y="142" width="124" height="26" rx="4" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="62" y="160" font-size="13" fill="#33475b" text-anchor="start" font-family="Menlo, Consolas, monospace">status</text>
+<text x="62" y="190" font-size="12" fill="#4a6178" text-anchor="start" font-family="Menlo, Consolas, monospace">path</text>
+<text x="56" y="222" font-size="12" fill="#4a6178" text-anchor="start">Top values</text>
+<text x="56" y="246" font-size="12" fill="#33475b" text-anchor="start" font-family="Menlo, Consolas, monospace">200</text>
+<rect x="88" y="236" width="50" height="12" fill="#78b83e"/><text x="176" y="246" font-size="11" fill="#33475b" text-anchor="end">50%</text>
+<text x="56" y="270" font-size="12" fill="#33475b" text-anchor="start" font-family="Menlo, Consolas, monospace">404</text>
+<rect x="88" y="260" width="25" height="12" fill="#f2c14e"/><text x="176" y="270" font-size="11" fill="#33475b" text-anchor="end">25%</text>
+<text x="56" y="294" font-size="12" fill="#33475b" text-anchor="start" font-family="Menlo, Consolas, monospace">500</text>
+<rect x="88" y="284" width="25" height="12" fill="#d0493a"/><text x="176" y="294" font-size="11" fill="#33475b" text-anchor="end">25%</text>
+<text x="114" y="334" font-size="11" fill="#4ab8e8">2. click status</text>
+<!-- hits -->
+<text x="200" y="176" font-size="20" fill="#d0493a" text-anchor="start">Documents (1)</text>
+<rect x="200" y="190" width="430" height="28" fill="#e8eef3"/>
+<text x="212" y="209" font-size="12" fill="#4a6178" text-anchor="start">path</text>
+<text x="420" y="209" font-size="12" fill="#4a6178" text-anchor="start">status</text>
+<rect x="200" y="218" width="430" height="34" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<text x="212" y="240" font-size="13" fill="#33475b" text-anchor="start" font-weight="400" font-family="Menlo, Consolas, monospace">/login</text>
+<text x="420" y="240" font-size="13" fill="#d0493a" text-anchor="start" font-family="Menlo, Consolas, monospace">500</text>
+<text x="415" y="290" font-size="13" fill="#4a6178">Only the server error is left.</text>
+<text x="415" y="312" font-size="13" fill="#4a6178">1 out of 4 events = 25%: the Errors signal</text>
+<!-- elasticsearch -->
+<line x1="652" y1="200" x2="720" y2="200" stroke="#33475b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="686" y="190" font-size="11" fill="#33475b">query</text>
+<rect x="724" y="140" width="150" height="120" rx="6" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="799" y="170" font-size="15" fill="#33475b">Elasticsearch</text>
+<text x="799" y="194" font-size="12" fill="#33475b" font-weight="400" font-family="Menlo, Consolas, monospace">practice-es</text>
+<text x="799" y="222" font-size="12" fill="#33475b" font-weight="400" font-family="Menlo, Consolas, monospace">range status</text>
+<text x="799" y="240" font-size="12" fill="#33475b" font-weight="400" font-family="Menlo, Consolas, monospace">gte 500</text>
+<!-- footer -->
+<text x="450" y="394" font-size="15" fill="#33475b">Kibana stores nothing. It sends the same query you sent with curl in Step 4,</text>
+<text x="450" y="416" font-size="15" fill="#33475b">and draws the answer as a table and a chart.</text>
+</svg>
