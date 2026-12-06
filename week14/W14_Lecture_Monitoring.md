@@ -10,11 +10,45 @@ You cannot fix what you cannot see. Monitoring watches your systems all the time
 
 ![Monitoring has three parts. Metrics are numbers over time, such as CPU 82 percent or 40 requests per second. Logs are one text line per event, such as GET /login 500 at 10:41:07. Alerts are a message when something is wrong, such as web-17 is CRITICAL, and a person must act on it](images/three-pillars.svg)
 
+| Part | What it is | Example |
+|---|---|---|
+| **Metrics** | Numbers measured again and again over time | CPU 82%, 40 requests per second, disk 91% full |
+| **Logs** | One text line for each event, with a time | `GET /login 500` at 10:41:07 |
+| **Alerts** | A message sent to a person when something is wrong | "web-17 is CRITICAL" |
+
+**Tip:** a number that changes over time is a metric. A line that says what happened at one moment is a log.
+
 ![The four golden signals. Latency: how long one request takes, for example 120 ms. Traffic: how many requests arrive, for example 40 per second. Errors: how many requests fail, for example 3 percent answer 500. Saturation: how full a resource is, for example 82 percent of the disk](images/golden-signals.svg)
+
+| Signal | Question it answers | Example of a problem |
+|---|---|---|
+| **Latency** | How long does one request take? | Pages took 0.2 s, now they take 3 s |
+| **Traffic** | How many requests arrive? | 40 per second suddenly drops to 0 |
+| **Errors** | How many requests fail? | More answers with status 500 |
+| **Saturation** | How full is a resource (CPU, memory, disk)? | The disk is 98% full |
+
+If you can watch only four numbers on a service, watch these four.
 
 ![Two kinds of monitoring. Nagios makes an active check (pull): it asks the web server every minute "are you OK?" and turns red when the answer is wrong or does not come. ELK uses log shipping (push): servers send their events to Elasticsearch, so you can search and count them later](images/two-tools.svg)
 
+| | Active check (pull) | Log shipping (push) |
+|---|---|---|
+| Who starts it | The **monitor** connects and asks | The **server** sends its events |
+| Tool today | Nagios | ELK (Elasticsearch) |
+| It answers | Is it working **right now**? | **What happened**, and how often? |
+| Example | Nagios opens `http://web/` every minute | Each web server sends every log line to Elasticsearch |
+
 ![SLI, SLO and good alerts. The SLI is the measured number, here 99.2 percent of requests succeeded. The SLO is the target, here 99.5 percent. A good alert fires when the SLI falls below the SLO and a person must act. An alert that fires for every small thing is noise: nobody acts, people ignore it, and a real problem is missed](images/sli-slo-alert.svg)
+
+| Word | Meaning | Example |
+|---|---|---|
+| **SLI** (service level indicator) | The number you **measure** | 99.2% of requests succeeded this week |
+| **SLO** (service level objective) | The **target** for that number | 99.5% must succeed |
+| **Alert** | Fires when the SLI is worse than the SLO | 99.2% is below 99.5%: a person must act |
+
+**Rule:** every alert should need a person to act. An alert that nobody acts on is **noise**. People learn to ignore noise, and then they miss the real problem.
+
+### The tools
 
 | Tool | What it does |
 |---|---|
@@ -29,6 +63,16 @@ Today you run four short steps: two with **Nagios**, two with **ELK** (Elasticse
 ## 1. Nagios: watch a web server
 
 ![You write two files. compose.yaml starts two containers on one private network: practice-nagios and practice-target, an nginx web server. practice.cfg tells Nagios what to watch, and it is mounted into the Nagios container. Nagios sends GET / to the target every minute. You open localhost:8680/nagios in your browser to see the result](images/nagios-setup.svg)
+
+| Part | Role |
+|---|---|
+| `compose.yaml` | Starts two containers on one private network |
+| `practice-target` | The web server (nginx) that we watch |
+| `practice-nagios` | The monitor. It runs the check `check_http` every minute |
+| `conf.d/practice.cfg` | Tells Nagios what to watch: a **host** (the machine) and a **service** (the check on it) |
+| `localhost:8680/nagios` | The Nagios page in your browser |
+
+Nagios reaches the target by its container name, `practice-target`, because both containers are on the same Compose network.
 
 ```bash
 mkdir -p ~/monitor-practice/nagios/conf.d && cd ~/monitor-practice/nagios  # Create the folder.
@@ -78,9 +122,24 @@ Wait about 90 seconds. Open <http://localhost:8680/nagios> (user `nagiosadmin`, 
 
 ![The four Nagios states. OK, exit code 0: all is fine. WARNING, exit code 1: look at it soon. CRITICAL, exit code 2: serious trouble, act now. UNKNOWN, exit code 3: the check could not decide](images/nagios-states.svg)
 
+| State | Exit code of the check | Meaning |
+|---|---|---|
+| **OK** | 0 | All is fine |
+| **WARNING** | 1 | Not broken yet, look at it soon |
+| **CRITICAL** | 2 | Serious trouble, act now |
+| **UNKNOWN** | 3 | The check could not run or could not decide |
+
+A check is a small program. Nagios runs it and uses its **exit code** as the state.
+
 ## 2. Nagios: make it fail
 
 ![Before: the Nagios Services page shows practice-web HTTP in green, OK. You run docker stop practice-target and wait 90 seconds. After: the same row is red, CRITICAL, connection refused. This is the alert. You may also see UNKNOWN instead of CRITICAL](images/nagios-ok-critical.svg)
+
+| Before | You do | After about 90 seconds |
+|---|---|---|
+| The page answers. HTTP is **OK** (green). | `docker stop practice-target` | No answer. HTTP is **CRITICAL** or **UNKNOWN** (red). This is the alert. |
+
+Nagios keeps running while the target is down: the monitor must never stop with the thing it watches. When you start the target again, the state goes back to OK.
 
 ```bash
 docker stop practice-target  # Stop the web server. Nagios keeps watching.
@@ -135,6 +194,15 @@ EOF
 
 ![events.ndjson has 8 lines: an action line that says where to put the event, then the event itself, four times. One curl request to _bulk sends the whole file, and Elasticsearch stores 4 documents in the index practice-events](images/elk-bulk.svg)
 
+| Word | Meaning |
+|---|---|
+| **Index** | A collection of documents, like a table. Here: `practice-events` |
+| **Document** | One event, stored as one JSON object |
+| **Bulk file** (`.ndjson`) | Many lines in pairs: an **action line** (where to put it), then the **document** |
+| `_bulk` | The address that receives a bulk file and stores every document in one request |
+
+Each JSON object must be on **one line**, and the file must end with a newline.
+
 ```bash
 curl -s -X POST "localhost:8690/_bulk?refresh=true" -H 'Content-Type: application/x-ndjson' --data-binary @events.ndjson  # Send the four events. The answer contains "errors":false.
 ```
@@ -142,6 +210,13 @@ curl -s -X POST "localhost:8690/_bulk?refresh=true" -H 'Content-Type: applicatio
 ## 4. ELK: count the errors
 
 ![_count counts every event in practice-events: 4. _count with a range query on status 500 or more counts only the server errors: 1. One error out of four requests is 25 percent: this is the Errors golden signal](images/es-count.svg)
+
+| Request | What it counts | Answer |
+|---|---|---|
+| `practice-events/_count` | Every document in the index | 4 |
+| `practice-events/_count` with `{"query":{"range":{"status":{"gte":500}}}}` | Only documents with status 500 or more (server errors) | 1 |
+
+`gte` means "greater than or equal". One error out of four requests is 25%: that number is the **Errors** golden signal.
 
 ```bash
 curl -s "localhost:8690/practice-events/_count"  # How many events? 4.
