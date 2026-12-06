@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker><marker id="arrowr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#d0493a"/></marker></defs>
+<rect x="1" y="1" width="898" height="358" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="40" font-size="23" fill="#33475b">Two kinds of monitoring</text>
+<rect x="30" y="66" width="405" height="270" rx="6" fill="#eef4f8" stroke="#d3e3ee" stroke-width="2"/>
+<text x="232" y="96" font-size="18" fill="#1d5f8a" text-anchor="middle" font-weight="700">Nagios: active check (pull)</text>
+<rect x="60" y="140" width="130" height="70" rx="6" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="125" y="172" font-size="17" fill="#33475b" text-anchor="middle" font-weight="700">Nagios</text>
+<text x="125" y="192" font-size="12" fill="#4a6178" text-anchor="middle" font-weight="400">monitor</text>
+<rect x="290" y="140" width="120" height="70" rx="6" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="350" y="172" font-size="15" fill="#33475b" text-anchor="middle" font-weight="700">web server</text>
+<text x="350" y="192" font-size="12" fill="#4a6178" text-anchor="middle" font-weight="400">nginx</text>
+<path d="M192 160 H286" stroke="#33475b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="240" y="150" font-size="13" fill="#33475b" text-anchor="middle" font-weight="700">are you OK?</text>
+<path d="M288 192 H194" stroke="#2f9e44" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="240" y="212" font-size="13" fill="#2f9e44" text-anchor="middle" font-weight="700">200 OK</text>
+<text x="232" y="262" font-size="14" fill="#4a6178" text-anchor="middle" font-weight="400">It turns red when the answer</text>
+<text x="232" y="282" font-size="14" fill="#4a6178" text-anchor="middle" font-weight="400">is wrong or does not come.</text>
+<text x="232" y="316" font-size="14" fill="#33475b" text-anchor="middle" font-weight="700">Question: is it working right now?</text>
+<rect x="465" y="66" width="405" height="270" rx="6" fill="#eef4f8" stroke="#d3e3ee" stroke-width="2"/>
+<text x="667" y="96" font-size="18" fill="#1d5f8a" text-anchor="middle" font-weight="700">ELK: log shipping (push)</text>
+<rect x="490" y="112" width="110" height="32" rx="6" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="545" y="133" font-size="13" fill="#33475b" text-anchor="middle" font-weight="700">server 1</text>
+<path d="M602 128 C650 128 650 168 694 168" stroke="#4a6178" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="490" y="152" width="110" height="32" rx="6" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="545" y="173" font-size="13" fill="#33475b" text-anchor="middle" font-weight="700">server 2</text>
+<path d="M602 168 C650 168 650 168 694 168" stroke="#4a6178" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="490" y="192" width="110" height="32" rx="6" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="545" y="213" font-size="13" fill="#33475b" text-anchor="middle" font-weight="700">server 3</text>
+<path d="M602 208 C650 208 650 168 694 168" stroke="#4a6178" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="698" y="131" width="150" height="74" rx="6" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="773" y="163" font-size="15" fill="#33475b" text-anchor="middle" font-weight="700">Elasticsearch</text>
+<text x="773" y="183" font-size="12" fill="#4a6178" text-anchor="middle" font-weight="400">stores events</text>
+<text x="667" y="262" font-size="14" fill="#4a6178" text-anchor="middle" font-weight="400">Each line of a log becomes one event.</text>
+<text x="667" y="282" font-size="14" fill="#4a6178" text-anchor="middle" font-weight="400">You search and count them later.</text>
+<text x="667" y="316" font-size="14" fill="#33475b" text-anchor="middle" font-weight="700">Question: what happened, and how often?</text>
+</svg>

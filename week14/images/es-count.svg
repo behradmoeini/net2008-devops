@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker><marker id="arrowr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#d0493a"/></marker></defs>
+<rect x="1" y="1" width="898" height="358" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="40" font-size="23" fill="#33475b">Step 4: ask Elasticsearch to count</text>
+<rect x="30" y="70" width="300" height="230" rx="6" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="180" y="96" font-size="15" fill="#33475b" text-anchor="middle" font-weight="700" font-family="Menlo, Consolas, monospace">practice-events</text>
+<rect x="52" y="112" width="256" height="34" rx="4" fill="#fff" stroke="#4ab8e8" stroke-width="1.5"/>
+<text x="66" y="134" font-size="13" fill="#33475b" text-anchor="start" font-weight="400" font-family="Menlo, Consolas, monospace">/login</text>
+<text x="294" y="134" font-size="13" fill="#33475b" text-anchor="end" font-weight="700" font-family="Menlo, Consolas, monospace">200</text>
+<rect x="52" y="156" width="256" height="34" rx="4" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<text x="66" y="178" font-size="13" fill="#33475b" text-anchor="start" font-weight="400" font-family="Menlo, Consolas, monospace">/login</text>
+<text x="294" y="178" font-size="13" fill="#d0493a" text-anchor="end" font-weight="700" font-family="Menlo, Consolas, monospace">500</text>
+<rect x="52" y="200" width="256" height="34" rx="4" fill="#fff" stroke="#4ab8e8" stroke-width="1.5"/>
+<text x="66" y="222" font-size="13" fill="#33475b" text-anchor="start" font-weight="400" font-family="Menlo, Consolas, monospace">/api/devices</text>
+<text x="294" y="222" font-size="13" fill="#33475b" text-anchor="end" font-weight="700" font-family="Menlo, Consolas, monospace">200</text>
+<rect x="52" y="244" width="256" height="34" rx="4" fill="#fff" stroke="#4ab8e8" stroke-width="1.5"/>
+<text x="66" y="266" font-size="13" fill="#33475b" text-anchor="start" font-weight="400" font-family="Menlo, Consolas, monospace">/api/devices</text>
+<text x="294" y="266" font-size="13" fill="#33475b" text-anchor="end" font-weight="700" font-family="Menlo, Consolas, monospace">404</text>
+<rect x="400" y="78" width="470" height="92" rx="6" fill="#fff" stroke="#9aa5b1" stroke-width="2"/>
+<text x="418" y="104" font-size="14" fill="#33475b" text-anchor="start" font-weight="700" font-family="Menlo, Consolas, monospace">_count</text>
+<text x="418" y="128" font-size="13" fill="#4a6178" text-anchor="start" font-weight="400">Count every event.</text>
+<rect x="760" y="98" width="90" height="52" rx="6" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="805" y="130" font-size="24" fill="#33475b" text-anchor="middle" font-weight="700">4</text>
+<rect x="400" y="196" width="470" height="104" rx="6" fill="#fff" stroke="#9aa5b1" stroke-width="2"/>
+<text x="418" y="222" font-size="12.5" fill="#33475b" text-anchor="start" font-weight="700" font-family="Menlo, Consolas, monospace">_count + {"range":{"status":{"gte":500}}}</text>
+<text x="418" y="246" font-size="13" fill="#4a6178" text-anchor="start" font-weight="400">Count only the server errors</text>
+<text x="418" y="266" font-size="13" fill="#4a6178" text-anchor="start" font-weight="400">(status 500 or more).</text>
+<rect x="760" y="222" width="90" height="52" rx="6" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<text x="805" y="254" font-size="24" fill="#d0493a" text-anchor="middle" font-weight="700">1</text>
+<path d="M332 128 H396" stroke="#4a6178" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M310 167 C360 167 360 248 396 248" stroke="#d0493a" stroke-width="2.5" fill="none" marker-end="url(#arrowr)"/>
+<text x="450" y="336" font-size="15" fill="#33475b" text-anchor="middle" font-weight="700">1 error out of 4 requests = 25 %. This number is the Errors golden signal.</text>
+</svg>

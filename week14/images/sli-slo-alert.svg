@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker><marker id="arrowr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#d0493a"/></marker></defs>
+<rect x="1" y="1" width="898" height="338" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="40" font-size="23" fill="#33475b">SLI, SLO and good alerts</text>
+<rect x="30" y="66" width="520" height="250" rx="6" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="290" y="94" font-size="15" fill="#4a6178" text-anchor="middle" font-weight="700">Requests that succeeded, this week</text>
+<path d="M70 280 H520 M70 280 V120" stroke="#9aa5b1" stroke-width="2"/>
+<line x1="70" y1="170" x2="520" y2="170" stroke="#2f9e44" stroke-width="2.5" stroke-dasharray="8 6"/><text x="515" y="162" font-size="13" fill="#2f9e44" text-anchor="end" font-weight="700">SLO: target 99.5 %</text>
+<polyline points="75,150 130,148 185,152 240,155 295,160 350,178 405,196 460,205 510,208" fill="none" stroke="#4ab8e8" stroke-width="3.5"/>
+<circle cx="510" cy="208" r="6" fill="#d0493a"/><text x="500" y="232" font-size="13" fill="#d0493a" text-anchor="end" font-weight="700">SLI: measured 99.2 %</text>
+<text x="84" y="300" font-size="11" fill="#4a6178" text-anchor="start" font-weight="400">Mon</text>
+<text x="510" y="300" font-size="11" fill="#4a6178" text-anchor="end" font-weight="400">Sun</text>
+<rect x="585" y="66" width="285" height="116" rx="6" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="727" y="94" font-size="17" fill="#2f9e44" text-anchor="middle" font-weight="700">Good alert</text>
+<text x="727" y="122" font-size="13.5" fill="#33475b" text-anchor="middle" font-weight="400">SLI is below the SLO.</text>
+<text x="727" y="144" font-size="13.5" fill="#33475b" text-anchor="middle" font-weight="400">A person must act now.</text>
+<circle cx="727" cy="166" r="10" fill="#2f9e44"/><path d="M722 166 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<rect x="585" y="200" width="285" height="116" rx="6" fill="#fbe1dd" stroke="#d0493a" stroke-width="2"/>
+<text x="727" y="228" font-size="17" fill="#d0493a" text-anchor="middle" font-weight="700">Noise</text>
+<text x="727" y="256" font-size="13.5" fill="#33475b" text-anchor="middle" font-weight="400">Fires for every small thing.</text>
+<text x="727" y="278" font-size="13.5" fill="#33475b" text-anchor="middle" font-weight="400">Nobody acts, people ignore it,</text>
+<text x="727" y="300" font-size="13.5" fill="#33475b" text-anchor="middle" font-weight="400">and a real problem is missed.</text>
+</svg>

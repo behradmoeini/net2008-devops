@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker><marker id="arrowr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#d0493a"/></marker></defs>
+<rect x="1" y="1" width="898" height="358" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="40" font-size="23" fill="#33475b">The four golden signals</text>
+<rect x="30" y="70" width="195" height="230" rx="6" fill="#fff" stroke="#4ab8e8" stroke-width="2"/>
+<text x="127" y="102" font-size="20" fill="#1d5f8a" text-anchor="middle" font-weight="700">Latency</text>
+<text x="127" y="128" font-size="15" fill="#4a6178" text-anchor="middle" font-weight="700">How long?</text>
+<circle cx="127" cy="185" r="34" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="3"/><rect x="120" y="143" width="14" height="8" fill="#4ab8e8"/><path d="M127 185 L127 162 M127 185 L144 194" stroke="#1d5f8a" stroke-width="4" stroke-linecap="round"/>
+<text x="127" y="256" font-size="26" fill="#33475b" text-anchor="middle" font-weight="700">120 ms</text>
+<text x="127" y="280" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">one request takes</text>
+<rect x="245" y="70" width="195" height="230" rx="6" fill="#fff" stroke="#4ab8e8" stroke-width="2"/>
+<text x="342" y="102" font-size="20" fill="#1d5f8a" text-anchor="middle" font-weight="700">Traffic</text>
+<text x="342" y="128" font-size="15" fill="#4a6178" text-anchor="middle" font-weight="700">How many?</text>
+<path d="M280 160 H385" stroke="#4ab8e8" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M280 174 H385" stroke="#4ab8e8" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M280 188 H385" stroke="#4ab8e8" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M280 202 H385" stroke="#4ab8e8" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="390" y="150" width="22" height="66" rx="3" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="342" y="256" font-size="26" fill="#33475b" text-anchor="middle" font-weight="700">40 / s</text>
+<text x="342" y="280" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">requests arrive</text>
+<rect x="460" y="70" width="195" height="230" rx="6" fill="#fff" stroke="#4ab8e8" stroke-width="2"/>
+<text x="557" y="102" font-size="20" fill="#1d5f8a" text-anchor="middle" font-weight="700">Errors</text>
+<text x="557" y="128" font-size="15" fill="#4a6178" text-anchor="middle" font-weight="700">How many fail?</text>
+<circle cx="500" cy="170" r="5" fill="#2f9e44"/>
+<circle cx="500" cy="190" r="5" fill="#2f9e44"/>
+<circle cx="500" cy="210" r="5" fill="#2f9e44"/>
+<circle cx="512" cy="170" r="5" fill="#2f9e44"/>
+<circle cx="512" cy="190" r="5" fill="#2f9e44"/>
+<circle cx="512" cy="210" r="5" fill="#2f9e44"/>
+<circle cx="524" cy="170" r="5" fill="#2f9e44"/>
+<circle cx="524" cy="190" r="5" fill="#2f9e44"/>
+<circle cx="524" cy="210" r="5" fill="#2f9e44"/>
+<circle cx="536" cy="170" r="5" fill="#2f9e44"/>
+<circle cx="536" cy="190" r="5" fill="#2f9e44"/>
+<circle cx="536" cy="210" r="5" fill="#2f9e44"/>
+<circle cx="548" cy="170" r="5" fill="#2f9e44"/>
+<circle cx="548" cy="190" r="5" fill="#2f9e44"/>
+<circle cx="548" cy="210" r="5" fill="#2f9e44"/>
+<circle cx="560" cy="170" r="5" fill="#2f9e44"/>
+<circle cx="560" cy="190" r="5" fill="#2f9e44"/>
+<circle cx="560" cy="210" r="5" fill="#2f9e44"/>
+<circle cx="572" cy="170" r="5" fill="#d0493a"/>
+<circle cx="572" cy="190" r="5" fill="#2f9e44"/>
+<circle cx="572" cy="210" r="5" fill="#2f9e44"/>
+<circle cx="584" cy="170" r="5" fill="#2f9e44"/>
+<circle cx="584" cy="190" r="5" fill="#2f9e44"/>
+<circle cx="584" cy="210" r="5" fill="#2f9e44"/>
+<circle cx="596" cy="170" r="5" fill="#2f9e44"/>
+<circle cx="596" cy="190" r="5" fill="#2f9e44"/>
+<circle cx="596" cy="210" r="5" fill="#2f9e44"/>
+<circle cx="608" cy="170" r="5" fill="#2f9e44"/>
+<circle cx="608" cy="190" r="5" fill="#2f9e44"/>
+<circle cx="608" cy="210" r="5" fill="#2f9e44"/>
+<text x="557" y="256" font-size="26" fill="#33475b" text-anchor="middle" font-weight="700">3 %</text>
+<text x="557" y="280" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">answer 500</text>
+<rect x="675" y="70" width="195" height="230" rx="6" fill="#fff" stroke="#4ab8e8" stroke-width="2"/>
+<text x="772" y="102" font-size="20" fill="#1d5f8a" text-anchor="middle" font-weight="700">Saturation</text>
+<text x="772" y="128" font-size="15" fill="#4a6178" text-anchor="middle" font-weight="700">How full?</text>
+<rect x="705" y="170" width="135" height="34" rx="4" fill="#fff" stroke="#4a6178" stroke-width="2"/>
+<rect x="707" y="172" width="107" height="30" rx="3" fill="#e8833a"/>
+<text x="772" y="256" font-size="26" fill="#33475b" text-anchor="middle" font-weight="700">82 %</text>
+<text x="772" y="280" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">of the disk is used</text>
+<text x="450" y="336" font-size="15" fill="#4a6178" text-anchor="middle" font-weight="700">Watch these four numbers on every service. An alert fires when one of them goes bad.</text>
+</svg>

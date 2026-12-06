@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker><marker id="arrowr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#d0493a"/></marker></defs>
+<rect x="1" y="1" width="898" height="358" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="40" font-size="23" fill="#33475b">Step 1: what you start</text>
+<rect x="30" y="70" width="220" height="230" rx="6" fill="#fff" stroke="#9aa5b1" stroke-width="2"/>
+<text x="140" y="98" font-size="16" fill="#4a6178" text-anchor="middle" font-weight="700">Your laptop</text>
+<rect x="52" y="120" width="176" height="60" rx="6" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="140" y="146" font-size="15" fill="#33475b" text-anchor="middle" font-weight="700">browser</text>
+<text x="140" y="166" font-size="11.5" fill="#4a6178" text-anchor="middle" font-weight="400" font-family="Menlo, Consolas, monospace">localhost:8680/nagios</text>
+<rect x="52" y="205" width="176" height="72" rx="6" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
+<text x="140" y="228" font-size="12.5" fill="#33475b" text-anchor="middle" font-weight="700" font-family="Menlo, Consolas, monospace">conf.d/practice.cfg</text>
+<text x="140" y="248" font-size="12" fill="#4a6178" text-anchor="middle" font-weight="400">what to watch:</text>
+<text x="140" y="266" font-size="12" fill="#4a6178" text-anchor="middle" font-weight="400">host + service</text>
+<rect x="290" y="70" width="580" height="230" rx="6" fill="#eef4f8" stroke="#d3e3ee" stroke-width="2"/>
+<text x="580" y="98" font-size="15" fill="#4a6178" text-anchor="middle" font-weight="700">compose.yaml: two containers on one private network</text>
+<rect x="320" y="125" width="210" height="140" rx="6" fill="#cdeaf8" stroke="#4ab8e8" stroke-width="2"/>
+<text x="425" y="158" font-size="15" fill="#33475b" text-anchor="middle" font-weight="700">practice-nagios</text>
+<text x="425" y="182" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">runs check_http</text>
+<text x="425" y="202" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">every 1 minute</text>
+<rect x="660" y="125" width="180" height="140" rx="6" fill="#e4f3d8" stroke="#78b83e" stroke-width="2"/>
+<text x="750" y="158" font-size="15" fill="#33475b" text-anchor="middle" font-weight="700">practice-target</text>
+<text x="750" y="182" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">nginx</text>
+<text x="750" y="202" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">serves a web page</text>
+<path d="M532 180 H656" stroke="#33475b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="594" y="170" font-size="13" fill="#33475b" text-anchor="middle" font-weight="700" font-family="Menlo, Consolas, monospace">GET /</text>
+<path d="M230 150 H316" stroke="#33475b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="284" y="140" font-size="11" fill="#4a6178" text-anchor="middle" font-weight="700">port 8680</text>
+<path d="M230 241 C270 241 280 240 316 240" stroke="#e8833a" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="284" y="231" font-size="11" fill="#4a6178" text-anchor="middle" font-weight="700">mounted</text>
+<text x="450" y="336" font-size="14" fill="#4a6178" text-anchor="middle" font-weight="400">You write two files. Nagios reads practice.cfg and checks the target. You look at the result in the browser.</text>
+</svg>

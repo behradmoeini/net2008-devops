@@ -8,20 +8,27 @@ Run the commands on your own laptop. You need Docker with Compose (Week 9). Run 
 
 You cannot fix what you cannot see. Monitoring watches your systems all the time and tells you when something breaks.
 
-| Signal | Question |
-|---|---|
-| **Latency** | How long does a request take? |
-| **Traffic** | How many requests arrive? |
-| **Errors** | How many requests fail? |
-| **Saturation** | How full is the resource (CPU, memory, disk)? |
+![Monitoring has three parts. Metrics are numbers over time, such as CPU 82 percent or 40 requests per second. Logs are one text line per event, such as GET /login 500 at 10:41:07. Alerts are a message when something is wrong, such as web-17 is CRITICAL, and a person must act on it](images/three-pillars.svg)
+
+![The four golden signals. Latency: how long one request takes, for example 120 ms. Traffic: how many requests arrive, for example 40 per second. Errors: how many requests fail, for example 3 percent answer 500. Saturation: how full a resource is, for example 82 percent of the disk](images/golden-signals.svg)
+
+![Two kinds of monitoring. Nagios makes an active check (pull): it asks the web server every minute "are you OK?" and turns red when the answer is wrong or does not come. ELK uses log shipping (push): servers send their events to Elasticsearch, so you can search and count them later](images/two-tools.svg)
+
+![SLI, SLO and good alerts. The SLI is the measured number, here 99.2 percent of requests succeeded. The SLO is the target, here 99.5 percent. A good alert fires when the SLI falls below the SLO and a person must act. An alert that fires for every small thing is noise: nobody acts, people ignore it, and a real problem is missed](images/sli-slo-alert.svg)
 
 | Tool | What it does |
 |---|---|
-| **Nagios** | Checks a service every minute and shows OK or a problem |
-| **ELK** (Elasticsearch, Logstash, Kibana) | Stores log events and counts or searches them |
+| **Nagios** | Active checks. Gives each service a state: OK, WARNING, CRITICAL or UNKNOWN. |
+| **ELK** | **E**lasticsearch stores events as JSON documents and counts them. **L**ogstash collects and ships logs. **K**ibana shows the events as searches and charts. |
+| **Zabbix** | Collects metrics from an **agent** installed on each server. Graphs and alerts. |
+| **Splunk** | Commercial tool that searches **log events**, used by large companies and security teams. |
+
+Today you run four short steps: two with **Nagios**, two with **ELK** (Elasticsearch, Logstash, Kibana; you use only Elasticsearch).
 
 ---
 ## 1. Nagios: watch a web server
+
+![You write two files. compose.yaml starts two containers on one private network: practice-nagios and practice-target, an nginx web server. practice.cfg tells Nagios what to watch, and it is mounted into the Nagios container. Nagios sends GET / to the target every minute. You open localhost:8680/nagios in your browser to see the result](images/nagios-setup.svg)
 
 ```bash
 mkdir -p ~/monitor-practice/nagios/conf.d && cd ~/monitor-practice/nagios  # Create the folder.
@@ -69,7 +76,11 @@ docker compose up -d  # Start the web server and Nagios.
 
 Wait about 90 seconds. Open <http://localhost:8680/nagios> (user `nagiosadmin`, password `nagios`) and click **Services**: HTTP is green, **OK**.
 
+![The four Nagios states. OK, exit code 0: all is fine. WARNING, exit code 1: look at it soon. CRITICAL, exit code 2: serious trouble, act now. UNKNOWN, exit code 3: the check could not decide](images/nagios-states.svg)
+
 ## 2. Nagios: make it fail
+
+![Before: the Nagios Services page shows practice-web HTTP in green, OK. You run docker stop practice-target and wait 90 seconds. After: the same row is red, CRITICAL, connection refused. This is the alert. You may also see UNKNOWN instead of CRITICAL](images/nagios-ok-critical.svg)
 
 ```bash
 docker stop practice-target  # Stop the web server. Nagios keeps watching.
@@ -122,11 +133,15 @@ cat > events.ndjson <<'EOF'
 EOF
 ```
 
+![events.ndjson has 8 lines: an action line that says where to put the event, then the event itself, four times. One curl request to _bulk sends the whole file, and Elasticsearch stores 4 documents in the index practice-events](images/elk-bulk.svg)
+
 ```bash
 curl -s -X POST "localhost:8690/_bulk?refresh=true" -H 'Content-Type: application/x-ndjson' --data-binary @events.ndjson  # Send the four events. The answer contains "errors":false.
 ```
 
 ## 4. ELK: count the errors
+
+![_count counts every event in practice-events: 4. _count with a range query on status 500 or more counts only the server errors: 1. One error out of four requests is 25 percent: this is the Errors golden signal](images/es-count.svg)
 
 ```bash
 curl -s "localhost:8690/practice-events/_count"  # How many events? 4.
@@ -140,11 +155,14 @@ curl -s -H 'Content-Type: application/json' "localhost:8690/practice-events/_cou
 docker compose down  # Remove the stack.
 ```
 
+In a company, **Kibana** shows the same events as searches and charts in the browser. You do not start it today.
+
 ---
 ## Summary
 
-- **Nagios** checks a service on a schedule and turns red when it fails.
-- **ELK** stores log events so you can count and search them.
-- Watch latency, traffic, errors and saturation.
+- Monitoring has three parts: **metrics**, **logs** and **alerts**. Watch the four golden signals: latency, traffic, errors, saturation.
+- **Nagios** makes active checks (pull) and gives a state: OK, WARNING, CRITICAL, UNKNOWN.
+- **ELK** receives log events (push). Elasticsearch stores and counts (`_count`), Kibana shows.
+- An **SLI** is the measured number, an **SLO** is the target. A good alert fires only when a person must act.
 
 **Next:** the Week 14 lab (graded) uses your own seed for both stacks. PA4 is due at the end of Week 14. It is submission only: there is no demo.

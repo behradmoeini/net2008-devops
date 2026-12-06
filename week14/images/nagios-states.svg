@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker><marker id="arrowr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#d0493a"/></marker></defs>
+<rect x="1" y="1" width="898" height="288" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="40" font-size="23" fill="#33475b">The four Nagios states</text>
+<rect x="30" y="70" width="195" height="160" rx="6" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="55" y="92" width="145" height="42" rx="6" fill="#2f9e44"/><text x="127" y="120" font-size="18" fill="#fff" text-anchor="middle" font-weight="700">OK</text>
+<text x="127" y="168" font-size="14" fill="#33475b" text-anchor="middle" font-weight="700">All is fine</text>
+<text x="127" y="198" font-size="12.5" fill="#4a6178" text-anchor="middle" font-weight="400" font-family="Menlo, Consolas, monospace">exit code 0</text>
+<rect x="245" y="70" width="195" height="160" rx="6" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="270" y="92" width="145" height="42" rx="6" fill="#f2c14e"/><text x="342" y="120" font-size="18" fill="#33475b" text-anchor="middle" font-weight="700">WARNING</text>
+<text x="342" y="168" font-size="14" fill="#33475b" text-anchor="middle" font-weight="700">Look at it soon</text>
+<text x="342" y="198" font-size="12.5" fill="#4a6178" text-anchor="middle" font-weight="400" font-family="Menlo, Consolas, monospace">exit code 1</text>
+<rect x="460" y="70" width="195" height="160" rx="6" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="485" y="92" width="145" height="42" rx="6" fill="#d0493a"/><text x="557" y="120" font-size="18" fill="#fff" text-anchor="middle" font-weight="700">CRITICAL</text>
+<text x="557" y="168" font-size="14" fill="#33475b" text-anchor="middle" font-weight="700">Serious trouble: act now</text>
+<text x="557" y="198" font-size="12.5" fill="#4a6178" text-anchor="middle" font-weight="400" font-family="Menlo, Consolas, monospace">exit code 2</text>
+<rect x="675" y="70" width="195" height="160" rx="6" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="700" y="92" width="145" height="42" rx="6" fill="#e8833a"/><text x="772" y="120" font-size="18" fill="#fff" text-anchor="middle" font-weight="700">UNKNOWN</text>
+<text x="772" y="168" font-size="14" fill="#33475b" text-anchor="middle" font-weight="700">The check could not decide</text>
+<text x="772" y="198" font-size="12.5" fill="#4a6178" text-anchor="middle" font-weight="400" font-family="Menlo, Consolas, monospace">exit code 3</text>
+<text x="450" y="262" font-size="14" fill="#4a6178" text-anchor="middle" font-weight="400">A Nagios check is a small program. Its exit code becomes the state of the service.</text>
+</svg>

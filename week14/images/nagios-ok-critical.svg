@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker><marker id="arrowr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#d0493a"/></marker></defs>
+<rect x="1" y="1" width="898" height="358" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="40" font-size="23" fill="#33475b">Step 2: stop the web server and watch Nagios</text>
+<rect x="40" y="80" width="330" height="150" rx="4" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="40" y="80" width="330" height="30" rx="4" fill="#3d4b5c"/>
+<text x="52" y="100" font-size="13" fill="#fff" text-anchor="start" font-weight="700">Nagios › Services</text>
+<text x="54" y="134" font-size="12" fill="#4a6178" text-anchor="start" font-weight="700">Host</text>
+<text x="170" y="134" font-size="12" fill="#4a6178" text-anchor="start" font-weight="700">Service</text>
+<text x="276" y="134" font-size="12" fill="#4a6178" text-anchor="start" font-weight="700">Status</text>
+<line x1="48" y1="142" x2="362" y2="142" stroke="#d3e3ee"/>
+<rect x="48" y="152" width="314" height="36" fill="#e4f3d8"/>
+<text x="54" y="175" font-size="13" fill="#33475b" text-anchor="start" font-weight="700">practice-web</text>
+<text x="170" y="175" font-size="13" fill="#33475b" text-anchor="start" font-weight="700">HTTP</text>
+<rect x="268" y="159" width="88" height="22" rx="3" fill="#2f9e44"/><text x="312" y="175" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">OK</text>
+<text x="205" y="215" font-size="12" fill="#4a6178" text-anchor="middle" font-weight="400" font-family="Menlo, Consolas, monospace">HTTP OK: 200 in 0.002 s</text>
+<rect x="530" y="80" width="330" height="150" rx="4" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="530" y="80" width="330" height="30" rx="4" fill="#3d4b5c"/>
+<text x="542" y="100" font-size="13" fill="#fff" text-anchor="start" font-weight="700">Nagios › Services</text>
+<text x="544" y="134" font-size="12" fill="#4a6178" text-anchor="start" font-weight="700">Host</text>
+<text x="660" y="134" font-size="12" fill="#4a6178" text-anchor="start" font-weight="700">Service</text>
+<text x="766" y="134" font-size="12" fill="#4a6178" text-anchor="start" font-weight="700">Status</text>
+<line x1="538" y1="142" x2="852" y2="142" stroke="#d3e3ee"/>
+<rect x="538" y="152" width="314" height="36" fill="#fbe1dd"/>
+<text x="544" y="175" font-size="13" fill="#33475b" text-anchor="start" font-weight="700">practice-web</text>
+<text x="660" y="175" font-size="13" fill="#33475b" text-anchor="start" font-weight="700">HTTP</text>
+<rect x="758" y="159" width="88" height="22" rx="3" fill="#d0493a"/><text x="802" y="175" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">CRITICAL</text>
+<text x="695" y="215" font-size="12" fill="#4a6178" text-anchor="middle" font-weight="400" font-family="Menlo, Consolas, monospace">Connection refused</text>
+<rect x="395" y="115" width="110" height="80" rx="6" fill="#fdebd9" stroke="#e8833a" stroke-width="2"/>
+<text x="450" y="143" font-size="13" fill="#33475b" text-anchor="middle" font-weight="700" font-family="Menlo, Consolas, monospace">docker stop</text>
+<text x="450" y="163" font-size="11.5" fill="#33475b" text-anchor="middle" font-weight="700" font-family="Menlo, Consolas, monospace">practice-target</text>
+<text x="450" y="183" font-size="12" fill="#4a6178" text-anchor="middle" font-weight="400">wait 90 s</text>
+<path d="M372 155 H391" stroke="#33475b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M507 155 H526" stroke="#d0493a" stroke-width="2.5" fill="none" marker-end="url(#arrowr)"/>
+<circle cx="205" cy="268" r="16" fill="#2f9e44"/><path d="M200 268 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="205" y="310" font-size="15" fill="#2f9e44" text-anchor="middle" font-weight="700">The page answers: green</text>
+<circle cx="695" cy="268" r="16" fill="#d0493a"/><path d="M691 264 l8 8 M699 264 l-8 8" stroke="#fff" stroke-width="2.5"/>
+<text x="695" y="310" font-size="15" fill="#d0493a" text-anchor="middle" font-weight="700">No answer: red. This is the alert.</text>
+<text x="450" y="342" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">You may also see UNKNOWN (orange) instead of CRITICAL. Both mean: something is wrong.</text>
+</svg>

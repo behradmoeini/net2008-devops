@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#33475b"/></marker><marker id="arrowr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#d0493a"/></marker></defs>
+<rect x="1" y="1" width="898" height="338" rx="3" fill="#f6fbff" stroke="#d3e3ee"/>
+<text x="450.0" y="40" font-size="23" fill="#33475b">Monitoring has three parts</text>
+<rect x="30" y="66" width="265" height="250" rx="6" fill="#fff" stroke="#4ab8e8" stroke-width="2"/>
+<text x="162" y="96" font-size="20" fill="#1d5f8a" text-anchor="middle" font-weight="700">Metrics</text>
+<text x="162" y="118" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">numbers over time</text>
+<path d="M55 255 H270 M55 255 V140" stroke="#9aa5b1" stroke-width="2"/>
+<polyline points="60,235 90,228 120,232 150,214 180,220 210,190 240,170 265,150" fill="none" stroke="#4ab8e8" stroke-width="3"/>
+<text x="162" y="290" font-size="14" fill="#33475b" text-anchor="middle" font-weight="700">CPU 82 %, 40 requests/s</text>
+<rect x="318" y="66" width="265" height="250" rx="6" fill="#fff" stroke="#e8833a" stroke-width="2"/>
+<text x="450" y="96" font-size="20" fill="#1d5f8a" text-anchor="middle" font-weight="700">Logs</text>
+<text x="450" y="118" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">one text line per event</text>
+<rect x="336" y="146" width="230" height="24" rx="3" fill="#fdebd9"/><text x="346" y="163" font-size="12" fill="#33475b" text-anchor="start" font-weight="400" font-family="Menlo, Consolas, monospace">10:41:05 GET /index 200</text>
+<rect x="336" y="176" width="230" height="24" rx="3" fill="#fdebd9"/><text x="346" y="193" font-size="12" fill="#33475b" text-anchor="start" font-weight="400" font-family="Menlo, Consolas, monospace">10:41:06 GET /api 200</text>
+<rect x="336" y="206" width="230" height="24" rx="3" fill="#fdebd9"/><text x="346" y="223" font-size="12" fill="#d0493a" text-anchor="start" font-weight="700" font-family="Menlo, Consolas, monospace">10:41:07 GET /login 500</text>
+<rect x="336" y="236" width="230" height="24" rx="3" fill="#fdebd9"/><text x="346" y="253" font-size="12" fill="#33475b" text-anchor="start" font-weight="400" font-family="Menlo, Consolas, monospace">10:41:09 GET /logout 200</text>
+<text x="450" y="290" font-size="14" fill="#33475b" text-anchor="middle" font-weight="700">GET /login 500 at 10:41:07</text>
+<rect x="606" y="66" width="265" height="250" rx="6" fill="#fff" stroke="#d0493a" stroke-width="2"/>
+<text x="738" y="96" font-size="20" fill="#1d5f8a" text-anchor="middle" font-weight="700">Alerts</text>
+<text x="738" y="118" font-size="13" fill="#4a6178" text-anchor="middle" font-weight="400">a message when something is wrong</text>
+<rect x="688" y="140" width="100" height="120" rx="14" fill="#3d4b5c" stroke="#3d4b5c" stroke-width="2"/>
+<rect x="698" y="154" width="80" height="86" rx="4" fill="#fff" stroke="#fff" stroke-width="1"/>
+<rect x="702" y="172" width="72" height="40" rx="4" fill="#fbe1dd" stroke="#d0493a"/><text x="738" y="189" font-size="11" fill="#d0493a" text-anchor="middle" font-weight="700">web-17</text>
+<text x="738" y="204" font-size="11" fill="#d0493a" text-anchor="middle" font-weight="700">CRITICAL</text>
+<text x="738" y="290" font-size="14" fill="#33475b" text-anchor="middle" font-weight="700">A person must act on it</text>
+</svg>
