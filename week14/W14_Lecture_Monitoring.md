@@ -29,6 +29,17 @@ You cannot fix what you cannot see. Monitoring watches your systems all the time
 
 If you can watch only four numbers on a service, watch these four.
 
+**Example: an online store on Black Friday.** At 8 a.m. the sale starts and the four signals change one after another:
+
+| Time | What happens | Signal that shows it |
+|---|---|---|
+| 8:00 | Ten times more shoppers arrive than on a normal day | **Traffic** goes up |
+| 8:05 | The servers and the database are almost full | **Saturation** goes up (CPU 98%) |
+| 8:10 | The checkout page takes 6 seconds instead of 0.3 | **Latency** goes up |
+| 8:15 | Some orders fail with status 500 or 503 | **Errors** go up |
+
+A good team watches traffic and saturation and adds servers **before** latency and errors reach the customers.
+
 ![Two kinds of monitoring. Nagios makes an active check (pull): it asks the web server every minute "are you OK?" and turns red when the answer is wrong or does not come. ELK uses log shipping (push): servers send their events to Elasticsearch, so you can search and count them later](images/two-tools.svg)
 
 | | Active check (pull) | Log shipping (push) |
