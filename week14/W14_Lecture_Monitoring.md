@@ -3,10 +3,18 @@
 
 Run the commands on your own laptop. You need Docker with Compose (Week 9). Run **one stack at a time**.
 
+This lecture has three parts:
+
+1. **The big picture:** the ideas and words of monitoring.
+2. **Nagios:** Step 1 and Step 2, watch a web server and make it fail.
+3. **ELK:** Step 3 and Step 4, store log events and count the errors.
+
 ---
-## The idea
+## The big picture
 
 You cannot fix what you cannot see. Monitoring watches your systems all the time and tells you when something breaks.
+
+### The three parts of monitoring
 
 ![Monitoring has three parts. Metrics are numbers over time, such as CPU 82 percent or 40 requests per second. Logs are one text line per event, such as GET /login 500 at 10:41:07. Alerts are a message when something is wrong, such as web-17 is CRITICAL, and a person must act on it](images/three-pillars.svg)
 
@@ -17,6 +25,8 @@ You cannot fix what you cannot see. Monitoring watches your systems all the time
 | **Alerts** | A message sent to a person when something is wrong | "web-17 is CRITICAL" |
 
 **Tip:** a number that changes over time is a metric. A line that says what happened at one moment is a log.
+
+### The four golden signals
 
 ![The four golden signals. Latency: how long one request takes, for example 120 ms. Traffic: how many requests arrive, for example 40 per second. Errors: how many requests fail, for example 3 percent answer 500. Saturation: how full a resource is, for example 82 percent of the disk](images/golden-signals.svg)
 
@@ -29,7 +39,9 @@ You cannot fix what you cannot see. Monitoring watches your systems all the time
 
 If you can watch only four numbers on a service, watch these four.
 
-**Example: an online store on Black Friday.** At 8 a.m. the sale starts and the four signals change one after another:
+#### Example: an online store on Black Friday
+
+At 8 a.m. the sale starts and the four signals change one after another:
 
 | Time | What happens | Signal that shows it |
 |---|---|---|
@@ -40,6 +52,8 @@ If you can watch only four numbers on a service, watch these four.
 
 A good team watches traffic and saturation and adds servers **before** latency and errors reach the customers.
 
+### Two ways to collect data: pull and push
+
 ![Two kinds of monitoring. Nagios makes an active check (pull): it asks the web server every minute "are you OK?" and turns red when the answer is wrong or does not come. ELK uses log shipping (push): servers send their events to Elasticsearch, so you can search and count them later](images/two-tools.svg)
 
 | | Active check (pull) | Log shipping (push) |
@@ -48,6 +62,8 @@ A good team watches traffic and saturation and adds servers **before** latency a
 | Tool today | Nagios | ELK (Elasticsearch) |
 | It answers | Is it working **right now**? | **What happened**, and how often? |
 | Example | Nagios opens `http://web/` every minute | Each web server sends every log line to Elasticsearch |
+
+### SLI, SLO and good alerts
 
 ![SLI, SLO and good alerts. The SLI is the measured number, here 99.2 percent of requests succeeded. The SLO is the target, here 99.5 percent. A good alert fires when the SLI falls below the SLO and a person must act. An alert that fires for every small thing is noise: nobody acts, people ignore it, and a real problem is missed](images/sli-slo-alert.svg)
 
@@ -68,10 +84,12 @@ A good team watches traffic and saturation and adds servers **before** latency a
 | **Zabbix** | Collects metrics from an **agent** installed on each server. Graphs and alerts. |
 | **Splunk** | Commercial tool that searches **log events**, used by large companies and security teams. |
 
-Today you run four short steps: two with **Nagios**, two with **ELK** (Elasticsearch, Logstash, Kibana; you use only Elasticsearch).
-
 ---
-## 1. Nagios: watch a web server
+## Nagios
+
+Nagios watches services with **active checks**. You start a web server and Nagios, then you break the web server and see the alert.
+
+### Step 1. Watch a web server
 
 ![You write two files. compose.yaml starts two containers on one private network: practice-nagios and practice-target, an nginx web server. practice.cfg tells Nagios what to watch, and it is mounted into the Nagios container. Nagios sends GET / to the target every minute. You open localhost:8680/nagios in your browser to see the result](images/nagios-setup.svg)
 
@@ -131,6 +149,8 @@ docker compose up -d  # Start the web server and Nagios.
 
 Wait about 90 seconds. Open <http://localhost:8680/nagios> (user `nagiosadmin`, password `nagios`) and click **Services**: HTTP is green, **OK**.
 
+#### What the colours mean: the four Nagios states
+
 ![The four Nagios states. OK, exit code 0: all is fine. WARNING, exit code 1: look at it soon. CRITICAL, exit code 2: serious trouble, act now. UNKNOWN, exit code 3: the check could not decide](images/nagios-states.svg)
 
 | State | Exit code of the check | Meaning |
@@ -142,7 +162,7 @@ Wait about 90 seconds. Open <http://localhost:8680/nagios> (user `nagiosadmin`, 
 
 A check is a small program. Nagios runs it and uses its **exit code** as the state.
 
-## 2. Nagios: make it fail
+### Step 2. Make it fail
 
 ![Before: the Nagios Services page shows practice-web HTTP in green, OK. You run docker stop practice-target and wait 90 seconds. After: the same row is red, CRITICAL, connection refused. This is the alert. You may also see UNKNOWN instead of CRITICAL](images/nagios-ok-critical.svg)
 
@@ -163,7 +183,11 @@ docker compose down  # Remove the Nagios stack.
 ```
 
 ---
-## 3. ELK: store some log events
+## ELK
+
+ELK stores **log events** and lets you search and count them. Today you use only Elasticsearch, the store.
+
+### Step 3. Store log events
 
 On **Linux and WSL**, run this once first: `sudo sysctl -w vm.max_map_count=262144`
 
@@ -203,6 +227,8 @@ cat > events.ndjson <<'EOF'
 EOF
 ```
 
+#### The bulk format
+
 ![events.ndjson has 8 lines: an action line that says where to put the event, then the event itself, four times. One curl request to _bulk sends the whole file, and Elasticsearch stores 4 documents in the index practice-events](images/elk-bulk.svg)
 
 | Word | Meaning |
@@ -218,7 +244,7 @@ Each JSON object must be on **one line**, and the file must end with a newline.
 curl -s -X POST "localhost:8690/_bulk?refresh=true" -H 'Content-Type: application/x-ndjson' --data-binary @events.ndjson  # Send the four events. The answer contains "errors":false.
 ```
 
-## 4. ELK: count the errors
+### Step 4. Count the errors
 
 ![_count counts every event in practice-events: 4. _count with a range query on status 500 or more counts only the server errors: 1. One error out of four requests is 25 percent: this is the Errors golden signal](images/es-count.svg)
 
