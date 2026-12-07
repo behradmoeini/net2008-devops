@@ -272,6 +272,9 @@ services:
     container_name: practice-kibana
     environment:
       - ELASTICSEARCH_HOSTS=http://es:9200
+      - TELEMETRY_OPTIN=false
+      - TELEMETRY_ALLOWCHANGINGOPTINSTATUS=false
+      - SECURITY_SHOWINSECURECLUSTERWARNING=false
     ports:
       - "8691:5601"
     depends_on:
@@ -284,7 +287,7 @@ EOF
 | `practice-es` | **Elasticsearch**: stores the events and counts them | `localhost:8690` |
 | `practice-kibana` | **Kibana**: a web page that reads from Elasticsearch and shows the events | <http://localhost:8691> |
 
-Kibana reaches Elasticsearch by its service name, `es`, on the Compose network.
+Kibana reaches Elasticsearch by its service name, `es`, on the Compose network. The three other Kibana settings (`TELEMETRY_...` and `SECURITY_...`) only turn off pop-up messages that are not needed in class.
 
 ```bash
 docker compose up -d  # Start Elasticsearch and Kibana. Wait about a minute. The first start downloads the images.
@@ -316,9 +319,26 @@ EOF
 
 Each JSON object must be on **one line**, and the file must end with a newline.
 
+#### How to read a curl command
+
+`curl` sends one web request from the terminal, like a browser does, and prints the answer. A long command is split over several lines: the `\` at the end of a line means "the command goes on in the next line".
+
 ```bash
-curl -s -X POST "localhost:8690/_bulk?refresh=true" -H 'Content-Type: application/x-ndjson' --data-binary @events.ndjson  # Send the four events. The answer contains "errors":false.
+curl -X POST "localhost:8690/_bulk?refresh=true" \
+     -H "Content-Type: application/x-ndjson" \
+     --data-binary @events.ndjson
 ```
+
+| Part | What it means |
+|---|---|
+| `curl` | Send a web request |
+| `-X POST` | The method: **POST** = "here is data, store it" (without `-X`, curl uses **GET** = "give me something") |
+| `"localhost:8690/_bulk"` | **Where**: Elasticsearch on port 8690, the address `_bulk` |
+| `?refresh=true` | Make the events searchable at once |
+| `-H "Content-Type: ..."` | A **header**: tells Elasticsearch what kind of data comes. `x-ndjson` = a bulk file |
+| `--data-binary @events.ndjson` | The **body**: the content of the file `events.ndjson` (`@` means "read this file") |
+
+**You should see** an answer that starts with `{"errors":false,` and lists the four stored events.
 
 ### Step 4. Count the errors
 
@@ -331,13 +351,43 @@ curl -s -X POST "localhost:8690/_bulk?refresh=true" -H 'Content-Type: applicatio
 
 `gte` means "greater than or equal". One error out of four requests is 25%: that number is the **Errors** golden signal.
 
-```bash
-curl -s "localhost:8690/practice-events/_count"  # How many events? 4.
-```
+**Question 1: how many events are there?**
 
 ```bash
-curl -s -H 'Content-Type: application/json' "localhost:8690/practice-events/_count" -d '{"query":{"range":{"status":{"gte":500}}}}'  # How many server errors (status 500 or more)? 1. This is the Errors signal.
+curl "localhost:8690/practice-events/_count?pretty"
 ```
+
+| Part | What it means |
+|---|---|
+| `practice-events` | The index to ask |
+| `_count` | "Count the documents" |
+| `?pretty` | Print the answer on several lines, so it is easy to read |
+
+**You should see** `"count" : 4`.
+
+**Question 2: how many server errors (status 500 or more)?** The same request, plus a **query** in the body. The query is JSON, written over several lines so you can read it:
+
+```bash
+curl "localhost:8690/practice-events/_count?pretty" \
+     -H "Content-Type: application/json" \
+     -d '{
+           "query": {
+             "range": {
+               "status": { "gte": 500 }
+             }
+           }
+         }'
+```
+
+| Part | What it means |
+|---|---|
+| `-H "Content-Type: application/json"` | The body is JSON |
+| `-d '{ ... }'` | The **body**: the question we send |
+| `"query"` | "Count only the documents that match this" |
+| `"range"` | Compare a number with a limit |
+| `"status": { "gte": 500 }` | The field `status` must be **g**reater **t**han or **e**qual to 500 |
+
+**You should see** `"count" : 1`. One error out of four requests is 25%: the **Errors** golden signal.
 
 ### Step 5. See the events in Kibana
 
@@ -351,11 +401,103 @@ curl -s -H 'Content-Type: application/json' "localhost:8690/practice-events/_cou
 
 Kibana does not store anything. It only sends queries to Elasticsearch and draws the answers. You did the same with `curl` in Step 4.
 
-1. Wait until <http://localhost:8691> shows the Kibana home page (up to two minutes the first time).
-2. Close the pop-up messages (**Dismiss**). Open the menu (☰), click **Discover**, then **Create data view**.
-3. Name: `practice-events`. Index pattern: `practice-events`. Leave **Timestamp field** empty (our events have no time). Click **Save data view to Kibana**.
-4. You see **Documents (4)**. In the search bar type `status >= 500` and press Enter: **Documents (1)**.
-5. Clear the search. On the left, under **Available fields**, click `status`: **Top values** shows each status code and its share.
+Wait until <http://localhost:8691> shows the Kibana home page (up to two minutes the first time).
+
+#### Create the data view
+
+Kibana must first know **which index** to show. That is a **data view**. You can click it (A) or create it with one command (B). Both give the same result. In class we use B to save time.
+
+**A. By hand, in the browser**
+
+1. Open the menu (☰), click **Discover**, then **Create data view**.
+2. Name: `practice-events`. Index pattern: `practice-events`. Leave **Timestamp field** empty (our events have no time).
+3. Click **Save data view to Kibana**.
+
+**B. With one command** (the Kibana API does the same three clicks):
+
+```bash
+curl -X POST "localhost:8691/api/data_views/data_view" \
+     -H "kbn-xsrf: true" \
+     -H "Content-Type: application/json" \
+     -d '{
+           "data_view": {
+             "id":    "practice-events",
+             "name":  "practice-events",
+             "title": "practice-events"
+           }
+         }'
+```
+
+| Part | What it means |
+|---|---|
+| `localhost:8691/api/data_views/data_view` | Kibana (port **8691**, not Elasticsearch), the address that creates data views |
+| `-H "kbn-xsrf: true"` | Kibana wants this header on every change: it proves the request is on purpose |
+| `"title": "practice-events"` | The **index pattern**: which index to show |
+| `"name"` and `"id"` | The name you see in Kibana, and a fixed id so other commands can find it |
+
+**You should see** an answer that starts with `{"data_view":{"id":"practice-events"`.
+
+#### Search the events
+
+1. Open <http://localhost:8691/app/discover>. You see **Documents (4)**.
+2. In the search bar type `status >= 500` and press Enter: **Documents (1)**.
+3. Clear the search. On the left, under **Available fields**, click `status`: **Top values** shows each status code and its share.
+
+#### Optional: a ready dashboard with one command
+
+A **dashboard** puts several charts on one page. Building one by hand takes many clicks, so this command loads a ready one. First download the file:
+
+```bash
+curl -L -o practice-dashboard.ndjson https://raw.githubusercontent.com/behradmoeini/net2008-devops/main/week14/kibana/practice-dashboard.ndjson
+```
+
+Then send it to Kibana:
+
+```bash
+curl -X POST "localhost:8691/api/saved_objects/_import?overwrite=true" \
+     -H "kbn-xsrf: true" \
+     --form file=@practice-dashboard.ndjson
+```
+
+| Part | What it means |
+|---|---|
+| `curl -L -o practice-dashboard.ndjson ...` | Download the file from the course repository and save it under this name |
+| `api/saved_objects/_import` | The Kibana address that loads saved charts and dashboards from a file |
+| `?overwrite=true` | If something with the same id exists (our data view), replace it |
+| `--form file=@...` | Send the file the way a web page uploads a file |
+
+**You should see** `"successCount":5,"success":true`. Open the dashboard. This link also turns on **auto refresh every 5 seconds**:
+
+<http://localhost:8691/app/dashboards#/view/practice-dashboard?_g=(refreshInterval:(pause:!f,value:5000))>
+
+| Panel | Shows | Value with the four events |
+|---|---|---|
+| **All events** | Count of every event: the **Traffic** signal | 4 |
+| **Server errors (status >= 500)** | Count with the same query as Step 4: the **Errors** signal | 1 |
+| **Events by status code** | Pie chart of the `status` values | 200: 50%, 404: 25%, 500: 25% |
+
+#### Optional: watch the dashboard change (Black Friday at 8:15)
+
+Keep the dashboard open next to the terminal. This command sends 10 new events to Elasticsearch, one every 2 seconds: the checkout page fails with status **503**, like the store at 8:15 on Black Friday.
+
+```bash
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  curl -s -X POST "localhost:8690/practice-events/_doc?refresh=true" \
+       -H "Content-Type: application/json" \
+       -d '{"path": "/checkout", "status": 503}' > /dev/null
+  echo "Sent error $i of 10"
+  sleep 2
+done
+```
+
+| Part | What it means |
+|---|---|
+| `for i in 1 2 ... 10; do ... done` | Repeat the lines inside 10 times |
+| `practice-events/_doc` | Add **one** document to the index (`_bulk` adds many) |
+| `-s` and `> /dev/null` | Hide curl's answer, so you only see `Sent error ...` |
+| `sleep 2` | Wait 2 seconds before the next event |
+
+**You should see** the numbers on the dashboard go up by themselves every 5 seconds: **All events** from 4 to 14, **Server errors** from 1 to 11, and a new slice **503** in the pie chart. Nobody refreshes the page. This is how a team sees a problem **while it happens**, and an alert on the Errors number would fire.
 
 ```bash
 docker compose down  # Remove the stack.
